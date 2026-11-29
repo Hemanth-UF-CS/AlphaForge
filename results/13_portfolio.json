@@ -39,10 +39,10 @@
   "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
   "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
  },
- "source_sha256": "2c3125223b9c96ab0886aef968e8115a1c2fc8be4c787f10a7e9cb532fd99b22",
- "git_commit": "658033a3fd32edf508d406502ccc14ece7583f7a",
- "git_dirty": true,
- "seconds": 15.8,
+ "source_sha256": "8a856d33e4044b166983fb61d070a91838ed8e4897da222a93a14a4d49cef3af",
+ "git_commit": "c578833381acbe0d376441ae3ba7b0eb7635d46b",
+ "git_dirty": false,
+ "seconds": 12.1,
  "platform": "Darwin-arm64",
  "python": "3.12.5",
  "packages": {
@@ -228,7 +228,8 @@
      "net_mean": 0.0859016,
      "net_sd": 0.0749868,
      "turnover_per_period": 16.9487,
-     "net_per_unit_risk": 1.14556
+     "net_per_unit_risk": 1.14556,
+     "net_utility": 0.0296714
     },
     {
      "policy": "knows cost",
@@ -236,7 +237,8 @@
      "net_mean": 0.0840035,
      "net_sd": 0.0715619,
      "turnover_per_period": 8.90545,
-     "net_per_unit_risk": 1.17386
+     "net_per_unit_risk": 1.17386,
+     "net_utility": 0.0327924
     },
     {
      "policy": "doubles cost",
@@ -244,7 +246,8 @@
      "net_mean": 0.0769313,
      "net_sd": 0.0679129,
      "turnover_per_period": 5.45529,
-     "net_per_unit_risk": 1.1328
+     "net_per_unit_risk": 1.1328,
+     "net_utility": 0.0308098
     }
    ]
   },
