@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.22)
+project(alphaforge_core LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+option(AF_BUILD_PYTHON "Build the Python module" ON)
+option(AF_BUILD_TESTS "Build native tests" OFF)
+option(AF_BUILD_BENCH "Build native benchmarks" OFF)
+set(AF_SANITIZE "" CACHE STRING "Comma separated sanitizers")
+
+find_package(ZLIB REQUIRED)
+
+add_library(af_core STATIC src/itch_reader.cpp src/features.cpp src/backtest.cpp)
+target_include_directories(af_core PUBLIC include)
+target_link_libraries(af_core PUBLIC ZLIB::ZLIB)
+target_compile_options(af_core PUBLIC -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wno-sign-conversion)
+# Contracting a*b+c into one rounding changes results between ARM and x86; parity matters more here.
+target_compile_options(af_core PUBLIC -ffp-contract=off)
+if(AF_SANITIZE)
+  target_compile_options(af_core PUBLIC -fsanitize=${AF_SANITIZE} -fno-omit-frame-pointer -g)
+  target_link_options(af_core PUBLIC -fsanitize=${AF_SANITIZE})
+endif()
+
+if(AF_BUILD_PYTHON)
+  set(PYBIND11_FINDPYTHON ON)
+  find_package(pybind11 CONFIG REQUIRED)
+  pybind11_add_module(_core src/bindings.cpp)
+  target_link_libraries(_core PRIVATE af_core)
+  install(TARGETS _core LIBRARY DESTINATION alphaforge)
+endif()
+
+if(AF_BUILD_TESTS)
+  enable_testing()
+  add_executable(af_tests tests/test_core.cpp)
+  target_link_libraries(af_tests PRIVATE af_core)
+  add_test(NAME af_tests COMMAND af_tests)
+endif()
+
+if(AF_BUILD_BENCH)
+  add_executable(af_bench bench/bench_features.cpp)
+  target_link_libraries(af_bench PRIVATE af_core)
+endif()

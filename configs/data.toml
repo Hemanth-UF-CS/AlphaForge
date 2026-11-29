@@ -1,0 +1,23 @@
+# Market data inputs. Nothing here is redistributed: `make data` downloads it from the publisher.
+[itch]
+base_url = "https://emi.nasdaq.com/ITCH/Nasdaq%20BX%20ITCH/"
+# Full BX days are 390-400 MB. The first 124 MiB of each covers the open and the first one and a
+# half hours, and both together stay under the 250 MB this project allows itself.
+prefix_bytes = 130023424
+# Universe rule, evaluated on the development day only: the most active names by message count in
+# 09:30-16:00 (as far as the prefix goes) among those with at least `min_executions` executions.
+universe_size = 12
+min_executions = 150
+symbols = ["IWM", "AAPL", "SPY", "QQQ", "UVXY", "MSFT", "TNA", "GDX", "XLV", "TQQQ", "TVIX", "XLU"]
+
+[itch.days.dev]
+date = "20190730"
+sha256 = "e67ce834ab119399aa0798cee0c7d1592c9585b4e15f6c980b408cc15e9c25dc"
+
+[itch.days.test]
+# Not read by anything except the final evaluation.
+date = "20191030"
+sha256 = "81bcaa1d9862e3b092250e4eb114ade78058f6a91012ddca36342e92d382c240"
+
+[fi2010]
+sha256 = "7a5564290a504bdc104dccaf44aa6c0b3857bf1db6b0517b9b88577c2def3e5f"
