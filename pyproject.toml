@@ -49,4 +49,4 @@ exclude = ["data", "runs", "build"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "NPY", "RUF"]
-ignore = ["RUF001", "RUF002", "RUF003", "E741", "B905"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "E741", "B905"]

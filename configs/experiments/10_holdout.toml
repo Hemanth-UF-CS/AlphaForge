@@ -1,0 +1,4 @@
+kind = "holdout"
+folds = 4
+first_test = 0.42
+groups = 4

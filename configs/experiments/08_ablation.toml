@@ -1,0 +1,7 @@
+kind = "ablation"
+folds = 4
+first_test = 0.42
+members = 5
+members_small = 3
+epochs = 25
+seed = 0

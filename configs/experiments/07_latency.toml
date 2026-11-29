@@ -1,0 +1,6 @@
+kind = "latency"
+folds = 4
+first_test = 0.42
+members = 5
+epochs = 25
+seed = 0

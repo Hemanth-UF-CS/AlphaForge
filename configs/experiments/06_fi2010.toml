@@ -1,0 +1,8 @@
+kind = "fi2010"
+horizons = [10, 50, 100]
+window = 100
+epochs = 8
+patience = 2
+batch = 128
+lr = 1e-3
+seed = 0

@@ -1,0 +1,8 @@
+kind = "policies"
+lot = 100
+max_lots = 3
+# $0.0030 a share, the Reg NMS access fee cap
+fee_take = 30
+tuning_latency_ns = 1000000
+seed = 5
+random_repeats = 20

@@ -1,0 +1,10 @@
+kind = "deep"
+folds = 4
+first_test = 0.42
+seeds = [0, 1, 2]
+# one seed: about 5 minutes a fold on an M3
+cnn_seeds = [0]
+epochs = 8
+batch = 512
+feature_steps = 16
+event_steps = 48
