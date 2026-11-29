@@ -1,0 +1,856 @@
+{
+ "name": "08_ablation",
+ "config": {
+  "kind": "ablation",
+  "folds": 4,
+  "first_test": 0.42,
+  "members": 5,
+  "members_small": 3,
+  "epochs": 25,
+  "seed": 0
+ },
+ "config_sha256": "146d1791f5eb78072445f616124fcdbb221a1a6d720be45221fcceeec904f739",
+ "data_sha256": {
+  "itch/20190730": "e67ce834ab119399aa0798cee0c7d1592c9585b4e15f6c980b408cc15e9c25dc",
+  "events/dev/AAPL.parquet": "59ba758f793178990bcbe0c92aa1409daa2e158814a51f72c27b879ba07e8c72",
+  "events/dev/GDX.parquet": "4484ba9360c25000f644faddf6e00239917f86da44d7f4667bb1fe1e683d02f0",
+  "events/dev/IWM.parquet": "a61ebdabf5ceba9b66ec10f6cb293291c5e635c1d776383911a083a77ef807eb",
+  "events/dev/MSFT.parquet": "abe9bd17e22b4c9a36d3074fd48280bdea8469ce3b421a77b4bab629448ada6d",
+  "events/dev/QQQ.parquet": "a19199a2a87f6af69a26c76f72d3a13fdf5a1d2f429ca55cf3681825d501d89b",
+  "events/dev/SPY.parquet": "d3e28aab37b3acd1492e562eababa34834ea92112edb996861a7d07f87cb889e",
+  "events/dev/TNA.parquet": "6384d901378e046507d313fbf6380d136db5a90e8e8aa170bf60cdfc60a6ebba",
+  "events/dev/TQQQ.parquet": "7507a3ac3208bb627b9a73052fec42e89f70c97d8cd267b8e8748a3e2c85a3b7",
+  "events/dev/TVIX.parquet": "f8043cdb0d2603323f3264f0a3a9fd4436fa60d50b1990df36dec8a3f4d940eb",
+  "events/dev/UVXY.parquet": "253c55ee03a64edb010d9f5dad08e521bc3a0f1d89189e0fea0ae0d594618402",
+  "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
+  "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
+ },
+ "source_sha256": "8a856d33e4044b166983fb61d070a91838ed8e4897da222a93a14a4d49cef3af",
+ "git_commit": "3d938deb9c564c9ccda05ea05e864bb14fcf2e77",
+ "git_dirty": false,
+ "seconds": 586.1,
+ "platform": "Darwin-arm64",
+ "python": "3.12.5",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0",
+  "cvxpy": "1.9.4"
+ },
+ "metrics": {
+  "variants": [
+   {
+    "variant": "full",
+    "reference": "full",
+    "no latency": {
+     "ic": 0.22794,
+     "r2": 0.0516574,
+     "crps": 0.351091,
+     "mse_increase": {
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "se": 0.0,
+      "p": 1.0,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "se": 0.0,
+      "p": 1.0,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0405447,
+     "r2": -0.0153761,
+     "crps": 0.328033,
+     "mse_increase": {
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "se": 0.0,
+      "p": 1.0,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "se": 0.0,
+      "p": 1.0,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.143659,
+     "r2": 0.0213305,
+     "crps": 0.339468,
+     "mse_increase": {
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "se": 0.0,
+      "p": 1.0,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "se": 0.0,
+      "p": 1.0,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "no latency conditioning",
+    "reference": "full",
+    "no latency": {
+     "ic": 0.247233,
+     "r2": 0.0659665,
+     "crps": 0.349281,
+     "mse_increase": {
+      "estimate": -0.00663744,
+      "lo": -0.00800069,
+      "hi": -0.0052685,
+      "se": 0.000698041,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -0.00181024,
+      "lo": -0.00230831,
+      "hi": -0.00132572,
+      "se": 0.000252416,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0437719,
+     "r2": -0.062537,
+     "crps": 0.33763,
+     "mse_increase": {
+      "estimate": 0.0181769,
+      "lo": 0.0165957,
+      "hi": 0.0198594,
+      "se": 0.000851536,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00959671,
+      "lo": 0.00879858,
+      "hi": 0.0104875,
+      "se": 0.000429318,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.152769,
+     "r2": 0.00970834,
+     "crps": 0.342898,
+     "mse_increase": {
+      "estimate": 0.00493648,
+      "lo": 0.00364087,
+      "hi": 0.00627815,
+      "se": 0.000658533,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00342998,
+      "lo": 0.00286259,
+      "hi": 0.00400245,
+      "se": 0.000292488,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "one network per horizon",
+    "reference": "full, small ensemble",
+    "no latency": {
+     "ic": 0.225711,
+     "r2": 0.0557086,
+     "crps": 0.350606,
+     "mse_increase": {
+      "estimate": -0.00146034,
+      "lo": -0.00256839,
+      "hi": -0.000373652,
+      "se": 0.000566046,
+      "p": 0.009995,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -0.000252441,
+      "lo": -0.000680428,
+      "hi": 0.000149523,
+      "se": 0.00021265,
+      "p": 0.24088,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0378208,
+     "r2": -0.0108709,
+     "crps": 0.326933,
+     "mse_increase": {
+      "estimate": -0.0011653,
+      "lo": -0.00216165,
+      "hi": -0.00018537,
+      "se": 0.000506934,
+      "p": 0.0204898,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -0.000759633,
+      "lo": -0.00135383,
+      "hi": -0.000191719,
+      "se": 0.000303633,
+      "p": 0.0109945,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.142305,
+     "r2": 0.02314,
+     "crps": 0.339162,
+     "mse_increase": {
+      "estimate": -0.00040138,
+      "lo": -0.00112698,
+      "hi": 0.000347889,
+      "se": 0.000375499,
+      "p": 0.286857,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -8.90051e-05,
+      "lo": -0.000427153,
+      "hi": 0.000236046,
+      "se": 0.0001738,
+      "p": 0.637181,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "constant variance",
+    "reference": "full",
+    "no latency": {
+     "ic": 0.228842,
+     "r2": 0.0536945,
+     "crps": 0.357978,
+     "mse_increase": {
+      "estimate": -0.000944956,
+      "lo": -0.0019172,
+      "hi": 7.63363e-05,
+      "se": 0.000506602,
+      "p": 0.0629685,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00688656,
+      "lo": 0.00421189,
+      "hi": 0.0098462,
+      "se": 0.00145139,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0373058,
+     "r2": -0.0186222,
+     "crps": 0.334482,
+     "mse_increase": {
+      "estimate": 0.00125111,
+      "lo": 0.000184944,
+      "hi": 0.00234467,
+      "se": 0.000544788,
+      "p": 0.0204898,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00644933,
+      "lo": 0.00331835,
+      "hi": 0.00993888,
+      "se": 0.00168303,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.143752,
+     "r2": 0.0203108,
+     "crps": 0.346414,
+     "mse_increase": {
+      "estimate": 0.000433145,
+      "lo": -0.000443871,
+      "hi": 0.00135428,
+      "se": 0.000456063,
+      "p": 0.334333,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00694563,
+      "lo": 0.00415124,
+      "hi": 0.0100696,
+      "se": 0.00151644,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "single member",
+    "reference": "full",
+    "no latency": {
+     "ic": 0.214098,
+     "r2": 0.0466427,
+     "crps": 0.351904,
+     "mse_increase": {
+      "estimate": 0.00232613,
+      "lo": 0.00118446,
+      "hi": 0.00346287,
+      "se": 0.000565804,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000813131,
+      "lo": 0.000297664,
+      "hi": 0.00130901,
+      "se": 0.000257364,
+      "p": 0.00249875,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0371188,
+     "r2": -0.0177729,
+     "crps": 0.328362,
+     "mse_increase": {
+      "estimate": 0.000923773,
+      "lo": -0.000308706,
+      "hi": 0.00208945,
+      "se": 0.000606808,
+      "p": 0.12094,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000328528,
+      "lo": -0.000253267,
+      "hi": 0.000908618,
+      "se": 0.000298943,
+      "p": 0.270365,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.134227,
+     "r2": 0.0176652,
+     "crps": 0.340021,
+     "mse_increase": {
+      "estimate": 0.00155687,
+      "lo": 0.000496608,
+      "hi": 0.0026104,
+      "se": 0.000523445,
+      "p": 0.0029985,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00055288,
+      "lo": 4.88753e-05,
+      "hi": 0.00105499,
+      "se": 0.00025221,
+      "p": 0.0284858,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "no depth beyond the touch",
+    "reference": "full, small ensemble",
+    "no latency": {
+     "ic": 0.206113,
+     "r2": 0.0437693,
+     "crps": 0.352469,
+     "mse_increase": {
+      "estimate": 0.00407783,
+      "lo": 0.00276025,
+      "hi": 0.00544589,
+      "se": 0.000677239,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.0016107,
+      "lo": 0.00110454,
+      "hi": 0.0020929,
+      "se": 0.000249893,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0289421,
+     "r2": -0.0169828,
+     "crps": 0.328265,
+     "mse_increase": {
+      "estimate": 0.0011904,
+      "lo": 0.000244685,
+      "hi": 0.00204573,
+      "se": 0.000448706,
+      "p": 0.00649675,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000572896,
+      "lo": 9.36873e-05,
+      "hi": 0.000992587,
+      "se": 0.000228712,
+      "p": 0.0169915,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.124871,
+     "r2": 0.015177,
+     "crps": 0.340445,
+     "mse_increase": {
+      "estimate": 0.00298084,
+      "lo": 0.00191359,
+      "hi": 0.00396024,
+      "se": 0.000535221,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00119365,
+      "lo": 0.000764955,
+      "hi": 0.0015976,
+      "se": 0.000213825,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "no queue imbalance",
+    "reference": "full, small ensemble",
+    "no latency": {
+     "ic": 0.187503,
+     "r2": 0.0355935,
+     "crps": 0.353862,
+     "mse_increase": {
+      "estimate": 0.00787027,
+      "lo": 0.00608913,
+      "hi": 0.00943922,
+      "se": 0.000859012,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00300362,
+      "lo": 0.00234585,
+      "hi": 0.00358706,
+      "se": 0.000320685,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.029097,
+     "r2": -0.0174383,
+     "crps": 0.32811,
+     "mse_increase": {
+      "estimate": 0.00136595,
+      "lo": 0.000259991,
+      "hi": 0.00241135,
+      "se": 0.000552062,
+      "p": 0.017991,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000417404,
+      "lo": -8.90105e-05,
+      "hi": 0.000901767,
+      "se": 0.000249184,
+      "p": 0.0954523,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.115071,
+     "r2": 0.0114782,
+     "crps": 0.340872,
+     "mse_increase": {
+      "estimate": 0.00455189,
+      "lo": 0.00312314,
+      "hi": 0.00586067,
+      "se": 0.00070742,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00162083,
+      "lo": 0.00105316,
+      "hi": 0.00213103,
+      "se": 0.000276619,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "no order flow",
+    "reference": "full, small ensemble",
+    "no latency": {
+     "ic": 0.208121,
+     "r2": 0.0441254,
+     "crps": 0.352435,
+     "mse_increase": {
+      "estimate": 0.00391264,
+      "lo": 0.00192474,
+      "hi": 0.00581167,
+      "se": 0.00102187,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00157683,
+      "lo": 0.000671825,
+      "hi": 0.00238247,
+      "se": 0.000436286,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0353319,
+     "r2": -0.0130078,
+     "crps": 0.327839,
+     "mse_increase": {
+      "estimate": -0.000341678,
+      "lo": -0.00182675,
+      "hi": 0.00119997,
+      "se": 0.000776204,
+      "p": 0.655172,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000147177,
+      "lo": -0.000700667,
+      "hi": 0.000947109,
+      "se": 0.000421831,
+      "p": 0.725637,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.129047,
+     "r2": 0.0171572,
+     "crps": 0.340264,
+     "mse_increase": {
+      "estimate": 0.00213978,
+      "lo": 0.000503001,
+      "hi": 0.00372485,
+      "se": 0.000823178,
+      "p": 0.007996,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00101234,
+      "lo": 0.00019674,
+      "hi": 0.00173596,
+      "se": 0.00039275,
+      "p": 0.0129935,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "no past returns or volatility",
+    "reference": "full, small ensemble",
+    "no latency": {
+     "ic": 0.183502,
+     "r2": 0.0327487,
+     "crps": 0.355313,
+     "mse_increase": {
+      "estimate": 0.00918984,
+      "lo": 0.00668789,
+      "hi": 0.0117212,
+      "se": 0.00126844,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00445455,
+      "lo": 0.00320998,
+      "hi": 0.00564065,
+      "se": 0.000638077,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0434218,
+     "r2": -0.0115112,
+     "crps": 0.328826,
+     "mse_increase": {
+      "estimate": -0.000918477,
+      "lo": -0.00228733,
+      "hi": 0.000359308,
+      "se": 0.000677748,
+      "p": 0.181409,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00113331,
+      "lo": -8.95598e-05,
+      "hi": 0.00235511,
+      "se": 0.000617329,
+      "p": 0.0714643,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.118101,
+     "r2": 0.0122002,
+     "crps": 0.341991,
+     "mse_increase": {
+      "estimate": 0.00424524,
+      "lo": 0.00254592,
+      "hi": 0.00583883,
+      "se": 0.000831285,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00273982,
+      "lo": 0.00151472,
+      "hi": 0.00391707,
+      "se": 0.000613289,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "no event-time windows",
+    "reference": "full, small ensemble",
+    "no latency": {
+     "ic": 0.214374,
+     "r2": 0.0457035,
+     "crps": 0.351995,
+     "mse_increase": {
+      "estimate": 0.00318067,
+      "lo": 0.00203895,
+      "hi": 0.00424487,
+      "se": 0.000551884,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00113731,
+      "lo": 0.000715802,
+      "hi": 0.00155275,
+      "se": 0.000214635,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0366828,
+     "r2": -0.0144602,
+     "crps": 0.327916,
+     "mse_increase": {
+      "estimate": 0.000218098,
+      "lo": -0.00047971,
+      "hi": 0.000969312,
+      "se": 0.000371928,
+      "p": 0.549725,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000223805,
+      "lo": -0.000160379,
+      "hi": 0.000605078,
+      "se": 0.000193789,
+      "p": 0.244878,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.133068,
+     "r2": 0.0180994,
+     "crps": 0.339912,
+     "mse_increase": {
+      "estimate": 0.00173961,
+      "lo": 0.000853621,
+      "hi": 0.0025967,
+      "se": 0.000440416,
+      "p": 0.00049975,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.00066124,
+      "lo": 0.000266824,
+      "hi": 0.00105276,
+      "se": 0.00019854,
+      "p": 0.00149925,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "no cancellations or activity",
+    "reference": "full, small ensemble",
+    "no latency": {
+     "ic": 0.22722,
+     "r2": 0.0510805,
+     "crps": 0.351611,
+     "mse_increase": {
+      "estimate": 0.000686451,
+      "lo": -0.000604756,
+      "hi": 0.00181264,
+      "se": 0.000625725,
+      "p": 0.285857,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000752876,
+      "lo": 7.7751e-05,
+      "hi": 0.00133026,
+      "se": 0.000319027,
+      "p": 0.01999,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0407479,
+     "r2": -0.0123152,
+     "crps": 0.327631,
+     "mse_increase": {
+      "estimate": -0.000608658,
+      "lo": -0.0020174,
+      "hi": 0.000627479,
+      "se": 0.000684346,
+      "p": 0.38081,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -6.10209e-05,
+      "lo": -0.000771262,
+      "hi": 0.000631226,
+      "se": 0.000362719,
+      "p": 0.875562,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.145968,
+     "r2": 0.0234222,
+     "crps": 0.339402,
+     "mse_increase": {
+      "estimate": -0.000521201,
+      "lo": -0.00174892,
+      "hi": 0.0005194,
+      "se": 0.000577749,
+      "p": 0.385807,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": 0.000151281,
+      "lo": -0.000495935,
+      "hi": 0.000742525,
+      "se": 0.000317333,
+      "p": 0.64018,
+      "blocks": 47
+     }
+    }
+   },
+   {
+    "variant": "full, small ensemble",
+    "reference": "full",
+    "no latency": {
+     "ic": 0.230278,
+     "r2": 0.0525604,
+     "crps": 0.350858,
+     "mse_increase": {
+      "estimate": -0.000418882,
+      "lo": -0.000880933,
+      "hi": 2.91049e-05,
+      "se": 0.000237002,
+      "p": 0.0704648,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -0.000233317,
+      "lo": -0.000418322,
+      "hi": -3.86167e-05,
+      "se": 9.76264e-05,
+      "p": 0.0129935,
+      "blocks": 47
+     }
+    },
+    "1 s latency": {
+     "ic": 0.0423149,
+     "r2": -0.0138942,
+     "crps": 0.327692,
+     "mse_increase": {
+      "estimate": -0.000571135,
+      "lo": -0.000904794,
+      "hi": -0.000247593,
+      "se": 0.000169492,
+      "p": 0.001999,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -0.00034086,
+      "lo": -0.000513752,
+      "hi": -0.00016305,
+      "se": 8.81754e-05,
+      "p": 0.00049975,
+      "blocks": 47
+     }
+    },
+    "all": {
+     "ic": 0.145839,
+     "r2": 0.0221949,
+     "crps": 0.339251,
+     "mse_increase": {
+      "estimate": -0.000367164,
+      "lo": -0.000749273,
+      "hi": 2.43677e-06,
+      "se": 0.000196071,
+      "p": 0.0574713,
+      "blocks": 47
+     },
+     "crps_increase": {
+      "estimate": -0.000216717,
+      "lo": -0.000385736,
+      "hi": -4.32784e-05,
+      "se": 8.94724e-05,
+      "p": 0.00949525,
+      "blocks": 47
+     }
+    }
+   }
+  ],
+  "horizons_used_s": [
+   0.5,
+   1.0,
+   5.0,
+   10.0
+  ],
+  "comparisons": 12
+ }
+}
