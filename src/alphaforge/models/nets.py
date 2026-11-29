@@ -268,7 +268,10 @@ class LatencyEnsemble:
                 for j in range(n_lat):
                     mu, lv = model(vx, grid[j].expand(len(vx)))
                     if self.heteroscedastic:
-                        tot += beta_nll(mu, lv, vy[:, :, j]).item()
+                        # The proper score. The weighted loss is for gradients only: its weights
+                        # move with the predicted variance, so its value is not comparable
+                        # between epochs.
+                        tot += beta_nll(mu, lv, vy[:, :, j], beta=0.0).item()
                     else:
                         tot += ((mu - vy[:, :, j]) ** 2).mean().item()
                 return tot / n_lat
