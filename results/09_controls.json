@@ -30,10 +30,10 @@
   "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
   "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
  },
- "source_sha256": "8a856d33e4044b166983fb61d070a91838ed8e4897da222a93a14a4d49cef3af",
- "git_commit": "c578833381acbe0d376441ae3ba7b0eb7635d46b",
+ "source_sha256": "2e77bf61d7ed987b2de352375b92b25314e07ab7acbb36853ac38c52beb81583",
+ "git_commit": "3e7469d7d6936f3113d5370202be0a92638ea227",
  "git_dirty": false,
- "seconds": 568.5,
+ "seconds": 770.4,
  "platform": "Darwin-arm64",
  "python": "3.12.5",
  "packages": {
@@ -193,16 +193,41 @@
     "ic_sd": 0.00567853
    }
   },
-  "planted_leak_detected": {
-   "mse_gain": {
-    "estimate": 0.00101082,
-    "lo": -0.000216562,
-    "hi": 0.00221025,
-    "se": 0.00061292,
-    "p": 0.106893,
-    "blocks": 47
+  "planted_leak": [
+   {
+    "strength": 0.1,
+    "mse_gain": {
+     "estimate": 0.00101082,
+     "lo": -0.000216562,
+     "hi": 0.00221025,
+     "se": 0.00061292,
+     "p": 0.106893,
+     "blocks": 47
+    }
+   },
+   {
+    "strength": 0.2,
+    "mse_gain": {
+     "estimate": 0.0068486,
+     "lo": 0.00446615,
+     "hi": 0.00935129,
+     "se": 0.0012505,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "strength": 0.5,
+    "mse_gain": {
+     "estimate": 0.0341873,
+     "lo": 0.026426,
+     "hi": 0.0413246,
+     "se": 0.00387489,
+     "p": 0.000999001,
+     "blocks": 47
+    }
    }
-  },
+  ],
   "synthetic_market": [
    {
     "signal": 0.0,

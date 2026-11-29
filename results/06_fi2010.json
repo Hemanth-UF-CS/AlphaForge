@@ -1,0 +1,152 @@
+{
+ "name": "06_fi2010",
+ "config": {
+  "kind": "fi2010",
+  "horizons": [
+   10,
+   50
+  ],
+  "window": 100,
+  "train_stride": 4,
+  "epochs": 6,
+  "patience": 2,
+  "batch": 64,
+  "lr": 0.001,
+  "seed": 0
+ },
+ "config_sha256": "d7ec75979b97ce4949cd341bb699eee261b4cef83bd3d9a6ab2ab93f10fcf478",
+ "data_sha256": {
+  "fi2010": "{\"source\": \"7a5564290a504bdc104dccaf44aa6c0b3857bf1db6b0517b9b88577c2def3e5f\"}"
+ },
+ "source_sha256": "2e77bf61d7ed987b2de352375b92b25314e07ab7acbb36853ac38c52beb81583",
+ "git_commit": "3e7469d7d6936f3113d5370202be0a92638ea227",
+ "git_dirty": false,
+ "seconds": 1554.0,
+ "platform": "Darwin-arm64",
+ "python": "3.12.5",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0",
+  "cvxpy": "1.9.4"
+ },
+ "metrics": {
+  "scores": [
+   {
+    "horizon": 10,
+    "model": "class frequencies",
+    "accuracy": 0.707933,
+    "f1": 0.276331,
+    "brier": 0.474617,
+    "ece": 0.110887,
+    "nll": 0.833023
+   },
+   {
+    "horizon": 10,
+    "model": "logistic on snapshot + flow",
+    "accuracy": 0.71445,
+    "f1": 0.374589,
+    "brier": 0.434938,
+    "ece": 0.0932096,
+    "nll": 0.76314
+   },
+   {
+    "horizon": 10,
+    "model": "boosted trees on snapshot + flow",
+    "accuracy": 0.723429,
+    "f1": 0.517988,
+    "brier": 0.382725,
+    "ece": 0.0332417,
+    "nll": 0.670974
+   },
+   {
+    "horizon": 10,
+    "model": "DeepLOB on book",
+    "accuracy": 0.820488,
+    "f1": 0.681134,
+    "brier": 0.265094,
+    "ece": 0.0367008,
+    "nll": 0.496506,
+    "parameters": 143907,
+    "epochs": 6,
+    "temperature": 1.1,
+    "ece_before_temperature": 0.0186079,
+    "seconds": 370.5
+   },
+   {
+    "horizon": 10,
+    "model": "GRU on order flow",
+    "accuracy": 0.844658,
+    "f1": 0.749083,
+    "brier": 0.230763,
+    "ece": 0.0207263,
+    "nll": 0.43153,
+    "parameters": 25859,
+    "epochs": 6,
+    "temperature": 1.0,
+    "ece_before_temperature": 0.0207263,
+    "seconds": 244.1
+   },
+   {
+    "horizon": 50,
+    "model": "class frequencies",
+    "accuracy": 0.273993,
+    "f1": 0.143378,
+    "brier": 0.680407,
+    "ece": 0.0754899,
+    "nll": 1.11974
+   },
+   {
+    "horizon": 50,
+    "model": "logistic on snapshot + flow",
+    "accuracy": 0.686384,
+    "f1": 0.680994,
+    "brier": 0.481881,
+    "ece": 0.139358,
+    "nll": 0.837682
+   },
+   {
+    "horizon": 50,
+    "model": "boosted trees on snapshot + flow",
+    "accuracy": 0.756832,
+    "f1": 0.746481,
+    "brier": 0.359875,
+    "ece": 0.0332276,
+    "nll": 0.648575
+   },
+   {
+    "horizon": 50,
+    "model": "DeepLOB on book",
+    "accuracy": 0.763993,
+    "f1": 0.744564,
+    "brier": 0.334551,
+    "ece": 0.0250689,
+    "nll": 0.601331,
+    "parameters": 143907,
+    "epochs": 6,
+    "temperature": 1.1,
+    "ece_before_temperature": 0.00904769,
+    "seconds": 629.3
+   },
+   {
+    "horizon": 50,
+    "model": "GRU on order flow",
+    "accuracy": 0.823724,
+    "f1": 0.814374,
+    "brier": 0.261293,
+    "ece": 0.0180772,
+    "nll": 0.479381,
+    "parameters": 25859,
+    "epochs": 6,
+    "temperature": 1.0,
+    "ece_before_temperature": 0.0180772,
+    "seconds": 283.1
+   }
+  ],
+  "train": 50775,
+  "valid": 50850,
+  "test": 138102,
+  "note": "one seed, few epochs; not the paper's training budget"
+ }
+}
