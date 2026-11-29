@@ -354,6 +354,12 @@ class Engine {
     void liquidate() {
         if (pos_ == 0 || cur_ < 0) return;
         // Forced, so it ignores latency and price protection and may go through the whole ladder.
+        const std::int32_t opp = pos_ > 0 ? bp()[0] : ap()[0];
+        if (cfg_.close_at_touch != 0 && opp > 0) {
+            fill(c_.ts[cur_], static_cast<std::int32_t>(-pos_), opp, false, -1, mid2_);
+            res_.unliquidated = pos_;
+            return;
+        }
         sweep(static_cast<std::int32_t>(-pos_), 0, c_.ts[cur_], -1, mid2_, false);
         res_.unliquidated = pos_;
     }

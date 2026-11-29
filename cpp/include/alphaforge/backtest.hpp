@@ -34,6 +34,9 @@ struct BacktestConfig {
     double half_spread{1.0};   // Quote: ticks either side of the reservation price
     double skew{0.0};          // Quote: ticks of reservation price per lot of inventory, times sigma^2
     double alpha_weight{0.0};  // Quote: how much of mu moves the reservation price
+    // Closing trades (end of data, drawdown stop): 0 walks the displayed book, 1 trades any size at
+    // the touch. A thin book's far levels are stub quotes that nobody would liquidate into.
+    std::int32_t close_at_touch{0};
     std::int64_t max_drawdown{0};  // 1e-4 dollars, 0 for none; flattens and stops
 };
 

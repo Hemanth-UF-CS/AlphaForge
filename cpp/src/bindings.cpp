@@ -113,7 +113,7 @@ BacktestConfig parse_config(const py::dict& d) {
                                   "lot",           "max_lots",    "policy",       "queue",
                                   "threshold",     "cost_mult",   "unc_mult",     "risk_aversion",
                                   "slip_ticks",    "half_spread", "skew",         "alpha_weight",
-                                  "max_drawdown"};
+                                  "max_drawdown",  "close_at_touch"};
     for (const auto& kv : d) {
         const auto key = kv.first.cast<std::string>();
         bool ok = false;
@@ -137,6 +137,7 @@ BacktestConfig parse_config(const py::dict& d) {
     c.half_spread = get(d, "half_spread", c.half_spread);
     c.skew = get(d, "skew", c.skew);
     c.alpha_weight = get(d, "alpha_weight", c.alpha_weight);
+    c.close_at_touch = get(d, "close_at_touch", c.close_at_touch);
     c.max_drawdown = get(d, "max_drawdown", c.max_drawdown);
     return c;
 }

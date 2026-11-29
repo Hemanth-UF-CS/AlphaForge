@@ -17,7 +17,7 @@ DEFAULTS: dict[str, Any] = {
     "latency_ns": 0, "tick": 100, "fee_take": 0, "fee_make": 0, "lot": 100, "max_lots": 1,
     "policy": TARGET, "queue": EXACT, "threshold": 0.0, "cost_mult": 0.0, "unc_mult": 0.0,
     "risk_aversion": 0.0, "slip_ticks": -1, "half_spread": 1.0, "skew": 0.0, "alpha_weight": 0.0,
-    "max_drawdown": 0,
+    "max_drawdown": 0, "close_at_touch": 0,
 }  # fmt: skip
 
 
@@ -294,7 +294,12 @@ class Replay:
                 }  # fmt: skip
 
     def flatten(self) -> None:
-        if self.pos and self.i >= 0:
+        if not self.pos or self.i < 0:
+            return
+        touch = self.best(1 if self.pos > 0 else -1)
+        if self.c["close_at_touch"] and touch:
+            self.fill(int(self.ev["ts"][self.i]), -self.pos, touch, False, -1, self.mid2)
+        else:
             self.take(-self.pos, 0, int(self.ev["ts"][self.i]), -1, self.mid2)
 
 

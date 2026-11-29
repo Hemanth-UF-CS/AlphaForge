@@ -40,7 +40,9 @@ def summary(ev: Events, res: dict[str, Any]) -> dict[str, float]:
         "shares": float(shares),
         "fills": len(qty),
         "orders": res["orders"],
-        "fill_ratio": res["filled"] / res["requested"] if res["requested"] else 0.0,
+        "fill_ratio": float(qty[f["decision"] >= 0].sum()) / res["requested"]
+        if res["requested"]
+        else 0.0,
         "max_drawdown": drawdown(equity),
         "turnover": float((qty * f["price"]).sum() / DOLLAR),
         "max_position": int(np.abs(res["position"]).max(initial=0)),

@@ -41,6 +41,7 @@ configs = st.fixed_dictionaries(
         "half_spread": st.sampled_from([0.5, 1.0, 2.5]),
         "skew": st.sampled_from([0.0, 0.25]),
         "alpha_weight": st.sampled_from([0.0, 1.0]),
+        "close_at_touch": st.sampled_from([0, 1]),
         "max_drawdown": st.sampled_from([0, 50_000, 5_000_000]),
     }
 )

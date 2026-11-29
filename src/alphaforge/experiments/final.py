@@ -106,7 +106,7 @@ def final(again: bool = False) -> Path:
         calibration=latency.calibration(test, s),
     )
 
-    base = {"lot": cfg["lot"], "max_lots": cfg["max_lots"], "fee_take": cfg["fee_take"]}
+    base = policies.base_options(cfg)
     ref = test.latencies.index(int(cfg["tuning_latency_ns"]))
     table, blocks = [], []
     for source, tuned, m in (("net", net_tuned, mu), ("trees", tree_tuned, trees)):
@@ -137,7 +137,7 @@ def final(again: bool = False) -> Path:
         for queue, label in enumerate(("pessimistic", "exact", "optimistic")):
             opts = {
                 "lot": mm_cfg["lot"], "max_lots": mm_cfg["max_lots"], "fee_make": mm_cfg["fee_make"],
-                "fee_take": mm_cfg["fee_take"], "half_spread": spreads[name], "queue": queue, **r,
+                "fee_take": mm_cfg["fee_take"], "half_spread": spreads[name], "queue": queue, "close_at_touch": 1, **r,
             }  # fmt: skip
             res = mm.run_quotes(sig, 2, ref, int(mm_cfg["latency_ns"]), opts)
             quotes.append({"rule": name, "queue": label} | policies.portfolio(sig, res))

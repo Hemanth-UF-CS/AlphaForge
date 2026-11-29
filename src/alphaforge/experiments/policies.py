@@ -65,6 +65,17 @@ class Spec:
     latency_aware: bool = False
 
 
+def base_options(c: dict) -> dict:
+    """Marketable orders are immediate-or-cancel at the touch price seen when deciding."""
+    return {
+        "lot": c["lot"],
+        "max_lots": c["max_lots"],
+        "fee_take": c["fee_take"],
+        "slip_ticks": c["slip_ticks"],
+        "close_at_touch": 1,
+    }
+
+
 def replay(sig: dict[str, Signals], spec: Spec, lat_index: int, latency_ns: int, base: dict):
     out = {}
     for symbol, s in sig.items():
@@ -99,7 +110,8 @@ def portfolio(sig, res) -> dict:
     for q in ("shortfall_ticks", "delay_ticks", "spread_paid_ticks", "markout_1s", "markout_10s"):
         tot[q] = float(sum(v.get(q, 0.0) * v["shares"] for v in parts.values()) / sh) if sh else 0.0
     req = sum(r["requested"] for r in res.values())
-    tot["fill_ratio"] = sum(r["filled"] for r in res.values()) / req if req else 0.0
+    sent = sum(np.abs(r["fills"]["qty"])[r["fills"]["decision"] >= 0].sum() for r in res.values())
+    tot["fill_ratio"] = float(sent) / req if req else 0.0
     b = block_pnl(sig, res)
     tot["max_drawdown"] = analysis.drawdown(np.cumsum(b))
     # What the same trades would have earned at the mid, free: forecast value before any friction.
@@ -167,7 +179,7 @@ def policies(run: Run) -> None:
         d = np.load(oof_path("dev-trees"))
         assert np.array_equal(d["rows"], s.rows)
         s.mu = d["mu"]
-    base = {"lot": c["lot"], "max_lots": c["max_lots"], "fee_take": c["fee_take"]}
+    base = base_options(c)
     lat_ns = p.latencies
     ref = lat_ns.index(int(c["tuning_latency_ns"]))
     tuning = make_signals(p, events, s, [0])
@@ -243,7 +255,8 @@ def policies(run: Run) -> None:
     for label, extra in {
         "base": {},
         "no fees": {"fee_take": 0},
-        "price protection at the touch": {"slip_ticks": 0},
+        "two ticks of slippage allowed": {"slip_ticks": 2},
+        "unprotected market orders": {"slip_ticks": -1},
         "one lot": {"max_lots": 1},
         "ten lots": {"max_lots": 10},
     }.items():

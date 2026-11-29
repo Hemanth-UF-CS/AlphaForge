@@ -70,6 +70,7 @@ def market_making(run: Run) -> None:
         "max_lots": c["max_lots"],
         "fee_make": c["fee_make"],
         "fee_take": c["fee_take"],
+        "close_at_touch": 1,
     }
     lat = int(c["latency_ns"])
     j, h = p.latencies.index(lat), 2  # five-second forecast
