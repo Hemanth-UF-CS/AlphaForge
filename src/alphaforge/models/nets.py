@@ -20,7 +20,7 @@ def release() -> None:
         torch.mps.empty_cache()
 
 
-def limit_memory(fraction: float = 0.25) -> None:
+def limit_memory(fraction: float = 0.35) -> None:
     """Fails rather than swaps: past this share of the recommended working set MPS raises."""
     if torch.backends.mps.is_available():
         torch.mps.set_per_process_memory_fraction(fraction)

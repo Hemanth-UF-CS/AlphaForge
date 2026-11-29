@@ -1,0 +1,612 @@
+{
+ "name": "10_holdout",
+ "config": {
+  "kind": "holdout",
+  "folds": 4,
+  "first_test": 0.42,
+  "groups": 4
+ },
+ "config_sha256": "62711def233cfca060ad7a0b3e83d6f52b62d03af7bdfde2288ee9d0047aa810",
+ "data_sha256": {
+  "itch/20190730": "e67ce834ab119399aa0798cee0c7d1592c9585b4e15f6c980b408cc15e9c25dc",
+  "events/dev/AAPL.parquet": "59ba758f793178990bcbe0c92aa1409daa2e158814a51f72c27b879ba07e8c72",
+  "events/dev/GDX.parquet": "4484ba9360c25000f644faddf6e00239917f86da44d7f4667bb1fe1e683d02f0",
+  "events/dev/IWM.parquet": "a61ebdabf5ceba9b66ec10f6cb293291c5e635c1d776383911a083a77ef807eb",
+  "events/dev/MSFT.parquet": "abe9bd17e22b4c9a36d3074fd48280bdea8469ce3b421a77b4bab629448ada6d",
+  "events/dev/QQQ.parquet": "a19199a2a87f6af69a26c76f72d3a13fdf5a1d2f429ca55cf3681825d501d89b",
+  "events/dev/SPY.parquet": "d3e28aab37b3acd1492e562eababa34834ea92112edb996861a7d07f87cb889e",
+  "events/dev/TNA.parquet": "6384d901378e046507d313fbf6380d136db5a90e8e8aa170bf60cdfc60a6ebba",
+  "events/dev/TQQQ.parquet": "7507a3ac3208bb627b9a73052fec42e89f70c97d8cd267b8e8748a3e2c85a3b7",
+  "events/dev/TVIX.parquet": "f8043cdb0d2603323f3264f0a3a9fd4436fa60d50b1990df36dec8a3f4d940eb",
+  "events/dev/UVXY.parquet": "253c55ee03a64edb010d9f5dad08e521bc3a0f1d89189e0fea0ae0d594618402",
+  "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
+  "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
+ },
+ "source_sha256": "4a5eefd15e8415575c7a2573f1a4b5070b1df12e01698dce048fd8457dc4f781",
+ "git_commit": "23e5bf2ccad1b90667d28feb0cd763a64c0c38c2",
+ "git_dirty": false,
+ "seconds": 381.4,
+ "platform": "Darwin-arm64",
+ "python": "3.12.5",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0",
+  "cvxpy": "1.9.4"
+ },
+ "metrics": {
+  "instrument_holdout": [
+   {
+    "model": "ridge",
+    "horizon_s": 0.5,
+    "ic_seen": {
+     "estimate": 0.284415,
+     "lo": 0.273691,
+     "hi": 0.295307,
+     "se": 0.0055624,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.240721,
+     "lo": 0.23027,
+     "hi": 0.251492,
+     "se": 0.00545792,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge",
+    "horizon_s": 1.0,
+    "ic_seen": {
+     "estimate": 0.277154,
+     "lo": 0.26331,
+     "hi": 0.289975,
+     "se": 0.00666157,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.232438,
+     "lo": 0.220204,
+     "hi": 0.245401,
+     "se": 0.00627548,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge",
+    "horizon_s": 5.0,
+    "ic_seen": {
+     "estimate": 0.200413,
+     "lo": 0.180898,
+     "hi": 0.22068,
+     "se": 0.0103344,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.157183,
+     "lo": 0.136985,
+     "hi": 0.175491,
+     "se": 0.0100417,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge",
+    "horizon_s": 10.0,
+    "ic_seen": {
+     "estimate": 0.134608,
+     "lo": 0.104695,
+     "hi": 0.161676,
+     "se": 0.0146219,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.112161,
+     "lo": 0.0819821,
+     "hi": 0.141773,
+     "se": 0.0155082,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge",
+    "horizon_s": 30.0,
+    "ic_seen": {
+     "estimate": 0.0516193,
+     "lo": 0.0077393,
+     "hi": 0.0997563,
+     "se": 0.0236182,
+     "p": 0.030969,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.0245982,
+     "lo": -0.0230677,
+     "hi": 0.0747375,
+     "se": 0.0244639,
+     "p": 0.300699,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge",
+    "horizon_s": 60.0,
+    "ic_seen": {
+     "estimate": 0.0427091,
+     "lo": -0.0176089,
+     "hi": 0.105471,
+     "se": 0.0313485,
+     "p": 0.167832,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.0126004,
+     "lo": -0.0495355,
+     "hi": 0.07885,
+     "se": 0.0327956,
+     "p": 0.696304,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees",
+    "horizon_s": 0.5,
+    "ic_seen": {
+     "estimate": 0.36189,
+     "lo": 0.349254,
+     "hi": 0.373443,
+     "se": 0.00621312,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.265262,
+     "lo": 0.24991,
+     "hi": 0.279,
+     "se": 0.00742765,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees",
+    "horizon_s": 1.0,
+    "ic_seen": {
+     "estimate": 0.357739,
+     "lo": 0.338672,
+     "hi": 0.374828,
+     "se": 0.00948041,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.2589,
+     "lo": 0.240975,
+     "hi": 0.27723,
+     "se": 0.00936349,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees",
+    "horizon_s": 5.0,
+    "ic_seen": {
+     "estimate": 0.270005,
+     "lo": 0.245026,
+     "hi": 0.295244,
+     "se": 0.0131737,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.160541,
+     "lo": 0.133897,
+     "hi": 0.187665,
+     "se": 0.0142292,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees",
+    "horizon_s": 10.0,
+    "ic_seen": {
+     "estimate": 0.152513,
+     "lo": 0.113994,
+     "hi": 0.192572,
+     "se": 0.0205058,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.0874691,
+     "lo": 0.0492184,
+     "hi": 0.126711,
+     "se": 0.020347,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees",
+    "horizon_s": 30.0,
+    "ic_seen": {
+     "estimate": 0.036959,
+     "lo": -0.0153718,
+     "hi": 0.0893345,
+     "se": 0.0259764,
+     "p": 0.155844,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": 0.01955,
+     "lo": -0.0317672,
+     "hi": 0.0768494,
+     "se": 0.0280843,
+     "p": 0.467532,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees",
+    "horizon_s": 60.0,
+    "ic_seen": {
+     "estimate": -0.0164243,
+     "lo": -0.0793832,
+     "hi": 0.0419366,
+     "se": 0.0314928,
+     "p": 0.603397,
+     "blocks": 47
+    },
+    "ic_unseen": {
+     "estimate": -0.00294122,
+     "lo": -0.0589722,
+     "hi": 0.0524587,
+     "se": 0.0280451,
+     "p": 0.913087,
+     "blocks": 47
+    }
+   }
+  ],
+  "groups": [
+   [
+    "AAPL",
+    "QQQ",
+    "TVIX"
+   ],
+   [
+    "GDX",
+    "SPY",
+    "UVXY"
+   ],
+   [
+    "IWM",
+    "TNA",
+    "XLU"
+   ],
+   [
+    "MSFT",
+    "TQQQ",
+    "XLV"
+   ]
+  ],
+  "regime_transfer": [
+   {
+    "trained_on": "low",
+    "tested_on": "high",
+    "ic_1s": {
+     "estimate": 0.327119,
+     "lo": 0.28025,
+     "hi": 0.380192,
+     "se": 0.025614,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_10s": {
+     "estimate": 0.060233,
+     "lo": -0.0116712,
+     "hi": 0.138053,
+     "se": 0.0388118,
+     "p": 0.116883,
+     "blocks": 47
+    }
+   },
+   {
+    "trained_on": "high",
+    "tested_on": "low",
+    "ic_1s": {
+     "estimate": 0.235019,
+     "lo": 0.221623,
+     "hi": 0.249043,
+     "se": 0.00725635,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "ic_10s": {
+     "estimate": 0.0213317,
+     "lo": -0.0303349,
+     "hi": 0.0743531,
+     "se": 0.0261044,
+     "p": 0.404595,
+     "blocks": 47
+    }
+   }
+  ],
+  "regimes": [
+   {
+    "by": "volatility",
+    "bucket": "low",
+    "n": 40863,
+    "horizon_s": 1.0,
+    "ridge": {
+     "estimate": 0.248738,
+     "lo": 0.234768,
+     "hi": 0.263511,
+     "se": 0.00740205,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.327763,
+     "lo": 0.312261,
+     "hi": 0.343354,
+     "se": 0.00809054,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "volatility",
+    "bucket": "low",
+    "n": 40863,
+    "horizon_s": 10.0,
+    "ridge": {
+     "estimate": 0.132393,
+     "lo": 0.0995096,
+     "hi": 0.163427,
+     "se": 0.0163882,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.150287,
+     "lo": 0.10605,
+     "hi": 0.194133,
+     "se": 0.022512,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "volatility",
+    "bucket": "middle",
+    "n": 10512,
+    "horizon_s": 1.0,
+    "ridge": {
+     "estimate": 0.329033,
+     "lo": 0.297129,
+     "hi": 0.362678,
+     "se": 0.0166212,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.419838,
+     "lo": 0.376834,
+     "hi": 0.45871,
+     "se": 0.0208825,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "volatility",
+    "bucket": "middle",
+    "n": 10512,
+    "horizon_s": 10.0,
+    "ridge": {
+     "estimate": 0.142432,
+     "lo": 0.0987292,
+     "hi": 0.187892,
+     "se": 0.0228209,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.184276,
+     "lo": 0.123972,
+     "hi": 0.244662,
+     "se": 0.0306022,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "volatility",
+    "bucket": "high",
+    "n": 6632,
+    "horizon_s": 1.0,
+    "ridge": {
+     "estimate": 0.310925,
+     "lo": 0.251089,
+     "hi": 0.368048,
+     "se": 0.0293436,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.379585,
+     "lo": 0.314378,
+     "hi": 0.432372,
+     "se": 0.0301532,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "volatility",
+    "bucket": "high",
+    "n": 6632,
+    "horizon_s": 10.0,
+    "ridge": {
+     "estimate": 0.143411,
+     "lo": 0.0632827,
+     "hi": 0.229529,
+     "se": 0.041323,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.108634,
+     "lo": 0.025225,
+     "hi": 0.210444,
+     "se": 0.0473833,
+     "p": 0.025974,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "spread",
+    "bucket": "low",
+    "n": 38389,
+    "horizon_s": 1.0,
+    "ridge": {
+     "estimate": 0.310917,
+     "lo": 0.296302,
+     "hi": 0.324107,
+     "se": 0.00678814,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.361126,
+     "lo": 0.343456,
+     "hi": 0.378721,
+     "se": 0.00887712,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "spread",
+    "bucket": "low",
+    "n": 38389,
+    "horizon_s": 10.0,
+    "ridge": {
+     "estimate": 0.137049,
+     "lo": 0.106839,
+     "hi": 0.167087,
+     "se": 0.0155471,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.134902,
+     "lo": 0.100552,
+     "hi": 0.172182,
+     "se": 0.0184577,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "spread",
+    "bucket": "middle",
+    "n": 12690,
+    "horizon_s": 1.0,
+    "ridge": {
+     "estimate": 0.122529,
+     "lo": 0.0870848,
+     "hi": 0.152914,
+     "se": 0.0165299,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.214399,
+     "lo": 0.179868,
+     "hi": 0.247013,
+     "se": 0.0175663,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "spread",
+    "bucket": "middle",
+    "n": 12690,
+    "horizon_s": 10.0,
+    "ridge": {
+     "estimate": 0.0358002,
+     "lo": -0.00978296,
+     "hi": 0.083119,
+     "se": 0.0241225,
+     "p": 0.151848,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.0723143,
+     "lo": 0.0288967,
+     "hi": 0.121471,
+     "se": 0.0238585,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "spread",
+    "bucket": "high",
+    "n": 6928,
+    "horizon_s": 1.0,
+    "ridge": {
+     "estimate": 0.302572,
+     "lo": 0.25479,
+     "hi": 0.343808,
+     "se": 0.0231544,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.442045,
+     "lo": 0.394414,
+     "hi": 0.482629,
+     "se": 0.0227392,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "by": "spread",
+    "bucket": "high",
+    "n": 6928,
+    "horizon_s": 10.0,
+    "ridge": {
+     "estimate": 0.219651,
+     "lo": 0.141493,
+     "hi": 0.296467,
+     "se": 0.0401458,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "boosted trees": {
+     "estimate": 0.274132,
+     "lo": 0.181687,
+     "hi": 0.354243,
+     "se": 0.0437029,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   }
+  ]
+ }
+}

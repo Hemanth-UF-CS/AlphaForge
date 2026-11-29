@@ -81,14 +81,22 @@ def market_making(run: Run) -> None:
         "inventory skew": {"skew": c["skew"], "alpha_weight": 0.0},
         "skew + forecast": {"skew": c["skew"], "alpha_weight": 1.0},
     }
-    chosen, table, blocks = {}, [], {}
+    chosen, table, blocks, tuning = {}, [], {}, []
     for name, r in rules.items():
-        best = max(
-            c["half_spreads"],
-            key=lambda d: sum(
-                v["final_equity"]
-                for v in run_quotes(tune_sig, h, j, lat, {**base, **r, "half_spread": d}).values()
-            ),
+        tried = []
+        for d in c["half_spreads"]:
+            res = run_quotes(tune_sig, h, j, lat, {**base, **r, "half_spread": d})
+            fills = sum(int(v["fills"]["maker"].sum()) for v in res.values())
+            tried.append(
+                (fills >= c["min_fills"], sum(v["final_equity"] for v in res.values()), d, fills)
+            )
+        # Quotes wide enough never to trade would otherwise win whenever quoting loses.
+        best = max(tried)[2]
+        tuning.append(
+            {
+                "rule": name,
+                "tried": [{"half_spread": q[2], "fills": q[3], "net": q[1] / 1e4} for q in tried],
+            }
         )
         chosen[name] = best
         for queue, label in enumerate(("pessimistic", "exact", "optimistic")):
@@ -98,6 +106,7 @@ def market_making(run: Run) -> None:
     run.log(
         quoting=table,
         chosen_half_spreads=chosen,
+        tuning=tuning,
         paired=[
             {"a": a, "b": b, "queue": q,
              "difference": bs.bootstrap((blocks[a, q] - blocks[b, q])[:, None], lambda v: v[..., 0]).row()}

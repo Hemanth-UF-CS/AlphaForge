@@ -25,9 +25,10 @@
    8.0
   ],
   "fee_make": 0,
-  "fee_take": 30
+  "fee_take": 30,
+  "min_fills": 100
  },
- "config_sha256": "cbf3ee4f0476c82eb891b8651405cc13d9dab6b280d8e6ac1996472b49053e62",
+ "config_sha256": "3ae6fd6a5bf9c7ec096a63648fd9ea6f341c59c2aeea4de101d201ee2941e801",
  "data_sha256": {
   "itch/20190730": "e67ce834ab119399aa0798cee0c7d1592c9585b4e15f6c980b408cc15e9c25dc",
   "events/dev/AAPL.parquet": "59ba758f793178990bcbe0c92aa1409daa2e158814a51f72c27b879ba07e8c72",
@@ -43,10 +44,10 @@
   "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
   "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
  },
- "source_sha256": "4a5eefd15e8415575c7a2573f1a4b5070b1df12e01698dce048fd8457dc4f781",
- "git_commit": "e0b25dcbf9b6266dde4b56830930bb01e428ab04",
+ "source_sha256": "ca08c21c8fe3d43a15f1b13071c5585331a5f07dc41b97efe83c20cd42637459",
+ "git_commit": "23e5bf2ccad1b90667d28feb0cd763a64c0c38c2",
  "git_dirty": true,
- "seconds": 10.9,
+ "seconds": 5.3,
  "platform": "Darwin-arm64",
  "python": "3.12.5",
  "packages": {
@@ -352,300 +353,437 @@
   "quoting": [
    {
     "rule": "symmetric",
-    "half_spread": 8.0,
+    "half_spread": 2.0,
     "queue": "pessimistic",
-    "net_pnl": 20.912,
-    "fees": 1.458,
-    "shares": 1062.0,
-    "fills": 11.0,
-    "orders": 32111.0,
-    "turnover": 113165.0,
+    "net_pnl": -721.004,
+    "fees": 4.344,
+    "shares": 32422.0,
+    "fills": 439.0,
+    "orders": 28483.0,
+    "turnover": 4101870.0,
     "unliquidated": 0.0,
-    "shortfall_ticks": -2.70339,
-    "delay_ticks": -5.38701,
-    "spread_paid_ticks": 2.68362,
-    "markout_1s": 0.239171,
-    "markout_10s": 0.367702,
-    "fill_ratio": 0.000179378,
-    "max_drawdown": 66.623,
-    "spread_cost": 28.5,
-    "pnl_at_arrival_mid": 50.87,
-    "pnl_per_share_cents": 1.96911,
+    "shortfall_ticks": -2.03956,
+    "delay_ticks": -2.57495,
+    "spread_paid_ticks": 0.535393,
+    "markout_1s": 1.08695,
+    "markout_10s": 0.0291623,
+    "fill_ratio": 0.0108746,
+    "max_drawdown": 739.354,
+    "spread_cost": 173.585,
+    "pnl_at_arrival_mid": -543.075,
+    "pnl_per_share_cents": -2.22381,
     "net_pnl_ci": {
-     "estimate": 20.912,
-     "lo": -193.271,
-     "hi": 248.99,
-     "se": 112.625,
-     "p": 0.852574,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "symmetric",
-    "half_spread": 8.0,
-    "queue": "exact",
-    "net_pnl": 20.912,
-    "fees": 1.458,
-    "shares": 1062.0,
-    "fills": 11.0,
-    "orders": 32111.0,
-    "turnover": 113165.0,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -2.70339,
-    "delay_ticks": -5.38701,
-    "spread_paid_ticks": 2.68362,
-    "markout_1s": 0.239171,
-    "markout_10s": 0.367702,
-    "fill_ratio": 0.000179378,
-    "max_drawdown": 66.623,
-    "spread_cost": 28.5,
-    "pnl_at_arrival_mid": 50.87,
-    "pnl_per_share_cents": 1.96911,
-    "net_pnl_ci": {
-     "estimate": 20.912,
-     "lo": -193.271,
-     "hi": 248.99,
-     "se": 112.625,
-     "p": 0.852574,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "symmetric",
-    "half_spread": 8.0,
-    "queue": "optimistic",
-    "net_pnl": 19.912,
-    "fees": 1.458,
-    "shares": 1262.0,
-    "fills": 13.0,
-    "orders": 31984.0,
-    "turnover": 141326.0,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -3.58241,
-    "delay_ticks": -5.28605,
-    "spread_paid_ticks": 1.70365,
-    "markout_1s": -0.432647,
-    "markout_10s": -0.562203,
-    "fill_ratio": 0.000242621,
-    "max_drawdown": 75.6,
-    "spread_cost": 21.5,
-    "pnl_at_arrival_mid": 42.87,
-    "pnl_per_share_cents": 1.57781,
-    "net_pnl_ci": {
-     "estimate": 19.912,
-     "lo": -209.405,
-     "hi": 260.008,
-     "se": 121.01,
-     "p": 0.863568,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "inventory skew",
-    "half_spread": 8.0,
-    "queue": "pessimistic",
-    "net_pnl": 22.561,
-    "fees": 0.579,
-    "shares": 476.0,
-    "fills": 7.0,
-    "orders": 33282.0,
-    "turnover": 45285.9,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -3.33088,
-    "delay_ticks": -5.67332,
-    "spread_paid_ticks": 2.34244,
-    "markout_1s": -0.201681,
-    "markout_10s": -0.788866,
-    "fill_ratio": 8.50309e-05,
-    "max_drawdown": 36.07,
-    "spread_cost": 11.15,
-    "pnl_at_arrival_mid": 34.29,
-    "pnl_per_share_cents": 4.73971,
-    "net_pnl_ci": {
-     "estimate": 22.561,
-     "lo": -87.4797,
-     "hi": 140.156,
-     "se": 58.7418,
-     "p": 0.685157,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "inventory skew",
-    "half_spread": 8.0,
-    "queue": "exact",
-    "net_pnl": 22.561,
-    "fees": 0.579,
-    "shares": 476.0,
-    "fills": 7.0,
-    "orders": 33282.0,
-    "turnover": 45285.9,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -3.33088,
-    "delay_ticks": -5.67332,
-    "spread_paid_ticks": 2.34244,
-    "markout_1s": -0.201681,
-    "markout_10s": -0.788866,
-    "fill_ratio": 8.50309e-05,
-    "max_drawdown": 36.07,
-    "spread_cost": 11.15,
-    "pnl_at_arrival_mid": 34.29,
-    "pnl_per_share_cents": 4.73971,
-    "net_pnl_ci": {
-     "estimate": 22.561,
-     "lo": -87.4797,
-     "hi": 140.156,
-     "se": 58.7418,
-     "p": 0.685157,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "inventory skew",
-    "half_spread": 8.0,
-    "queue": "optimistic",
-    "net_pnl": 25.561,
-    "fees": 0.579,
-    "shares": 876.0,
-    "fills": 11.0,
-    "orders": 33283.0,
-    "turnover": 101631.0,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -5.40582,
-    "delay_ticks": -5.42295,
-    "spread_paid_ticks": 0.0171233,
-    "markout_1s": -0.908676,
-    "markout_10s": -2.5976,
-    "fill_ratio": 0.00020521,
-    "max_drawdown": 51.76,
-    "spread_cost": 0.15,
-    "pnl_at_arrival_mid": 26.29,
-    "pnl_per_share_cents": 2.91792,
-    "net_pnl_ci": {
-     "estimate": 25.561,
-     "lo": -108.013,
-     "hi": 155.51,
-     "se": 67.9148,
-     "p": 0.693653,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "skew + forecast",
-    "half_spread": 8.0,
-    "queue": "pessimistic",
-    "net_pnl": 14.063,
-    "fees": 0.147,
-    "shares": 98.0,
-    "fills": 2.0,
-    "orders": 33374.0,
-    "turnover": 6071.59,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -2.25,
-    "delay_ticks": -5.25,
-    "spread_paid_ticks": 3.0,
-    "markout_1s": 0.0,
-    "markout_10s": -1.5,
-    "fill_ratio": 1.46821e-05,
-    "max_drawdown": 12.005,
-    "spread_cost": 2.94,
-    "pnl_at_arrival_mid": 17.15,
-    "pnl_per_share_cents": 14.35,
-    "net_pnl_ci": {
-     "estimate": 14.063,
-     "lo": -25.1431,
-     "hi": 54.3483,
-     "se": 20.0611,
-     "p": 0.473763,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "skew + forecast",
-    "half_spread": 8.0,
-    "queue": "exact",
-    "net_pnl": 14.063,
-    "fees": 0.147,
-    "shares": 98.0,
-    "fills": 2.0,
-    "orders": 33374.0,
-    "turnover": 6071.59,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -2.25,
-    "delay_ticks": -5.25,
-    "spread_paid_ticks": 3.0,
-    "markout_1s": 0.0,
-    "markout_10s": -1.5,
-    "fill_ratio": 1.46821e-05,
-    "max_drawdown": 12.005,
-    "spread_cost": 2.94,
-    "pnl_at_arrival_mid": 17.15,
-    "pnl_per_share_cents": 14.35,
-    "net_pnl_ci": {
-     "estimate": 14.063,
-     "lo": -25.1431,
-     "hi": 54.3483,
-     "se": 20.0611,
-     "p": 0.473763,
-     "blocks": 35
-    },
-    "symbols_profitable": 1
-   },
-   {
-    "rule": "skew + forecast",
-    "half_spread": 8.0,
-    "queue": "optimistic",
-    "net_pnl": 14.763,
-    "fees": 0.447,
-    "shares": 298.0,
-    "fills": 4.0,
-    "orders": 33358.0,
-    "turnover": 34234.6,
-    "unliquidated": 0.0,
-    "shortfall_ticks": -2.58557,
-    "delay_ticks": -4.41107,
-    "spread_paid_ticks": 1.8255,
-    "markout_1s": -0.671141,
-    "markout_10s": -1.16443,
-    "fill_ratio": 4.46669e-05,
-    "max_drawdown": 25.88,
-    "spread_cost": 5.44,
-    "pnl_at_arrival_mid": 20.65,
-    "pnl_per_share_cents": 4.95403,
-    "net_pnl_ci": {
-     "estimate": 14.763,
-     "lo": -66.0873,
-     "hi": 97.9962,
-     "se": 41.4359,
-     "p": 0.716142,
+     "estimate": -721.004,
+     "lo": -1246.71,
+     "hi": -160.55,
+     "se": 284.615,
+     "p": 0.0124938,
      "blocks": 35
     },
     "symbols_profitable": 2
+   },
+   {
+    "rule": "symmetric",
+    "half_spread": 2.0,
+    "queue": "exact",
+    "net_pnl": -676.604,
+    "fees": 4.944,
+    "shares": 33222.0,
+    "fills": 445.0,
+    "orders": 28491.0,
+    "turnover": 4200230.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -2.02506,
+    "delay_ticks": -2.54003,
+    "spread_paid_ticks": 0.514975,
+    "markout_1s": 1.0698,
+    "markout_10s": 0.0179249,
+    "fill_ratio": 0.0110821,
+    "max_drawdown": 694.954,
+    "spread_cost": 171.085,
+    "pnl_at_arrival_mid": -500.575,
+    "pnl_per_share_cents": -2.03661,
+    "net_pnl_ci": {
+     "estimate": -676.604,
+     "lo": -1219.2,
+     "hi": -87.1845,
+     "se": 293.969,
+     "p": 0.0209895,
+     "blocks": 35
+    },
+    "symbols_profitable": 4
+   },
+   {
+    "rule": "symmetric",
+    "half_spread": 2.0,
+    "queue": "optimistic",
+    "net_pnl": -633.836,
+    "fees": 6.186,
+    "shares": 42524.0,
+    "fills": 582.0,
+    "orders": 27770.0,
+    "turnover": 5599100.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -2.00273,
+    "delay_ticks": -3.08998,
+    "spread_paid_ticks": 1.08726,
+    "markout_1s": 0.719993,
+    "markout_10s": -0.336281,
+    "fill_ratio": 0.0145704,
+    "max_drawdown": 652.161,
+    "spread_cost": 462.345,
+    "pnl_at_arrival_mid": -165.305,
+    "pnl_per_share_cents": -1.49054,
+    "net_pnl_ci": {
+     "estimate": -633.836,
+     "lo": -1331.25,
+     "hi": 66.7682,
+     "se": 353.758,
+     "p": 0.0709645,
+     "blocks": 35
+    },
+    "symbols_profitable": 3
+   },
+   {
+    "rule": "inventory skew",
+    "half_spread": 3.0,
+    "queue": "pessimistic",
+    "net_pnl": -410.832,
+    "fees": 2.442,
+    "shares": 17522.0,
+    "fills": 235.0,
+    "orders": 32767.0,
+    "turnover": 2042920.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -2.86914,
+    "delay_ticks": -5.01076,
+    "spread_paid_ticks": 2.14162,
+    "markout_1s": 1.38318,
+    "markout_10s": 0.0452574,
+    "fill_ratio": 0.00509903,
+    "max_drawdown": 420.832,
+    "spread_cost": 375.255,
+    "pnl_at_arrival_mid": -33.135,
+    "pnl_per_share_cents": -2.34466,
+    "net_pnl_ci": {
+     "estimate": -410.832,
+     "lo": -753.984,
+     "hi": -92.1279,
+     "se": 170.249,
+     "p": 0.0149925,
+     "blocks": 35
+    },
+    "symbols_profitable": 2
+   },
+   {
+    "rule": "inventory skew",
+    "half_spread": 3.0,
+    "queue": "exact",
+    "net_pnl": -410.832,
+    "fees": 2.442,
+    "shares": 17522.0,
+    "fills": 235.0,
+    "orders": 32767.0,
+    "turnover": 2042920.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -2.86914,
+    "delay_ticks": -5.0079,
+    "spread_paid_ticks": 2.13877,
+    "markout_1s": 1.38318,
+    "markout_10s": 0.0452574,
+    "fill_ratio": 0.00509903,
+    "max_drawdown": 420.832,
+    "spread_cost": 374.755,
+    "pnl_at_arrival_mid": -33.635,
+    "pnl_per_share_cents": -2.34466,
+    "net_pnl_ci": {
+     "estimate": -410.832,
+     "lo": -753.984,
+     "hi": -92.1279,
+     "se": 170.249,
+     "p": 0.0149925,
+     "blocks": 35
+    },
+    "symbols_profitable": 2
+   },
+   {
+    "rule": "inventory skew",
+    "half_spread": 3.0,
+    "queue": "optimistic",
+    "net_pnl": -337.623,
+    "fees": 1.653,
+    "shares": 21682.0,
+    "fills": 299.0,
+    "orders": 32931.0,
+    "turnover": 2624540.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -2.98487,
+    "delay_ticks": -2.68737,
+    "spread_paid_ticks": -0.297505,
+    "markout_1s": 0.964164,
+    "markout_10s": -0.217185,
+    "fill_ratio": 0.00641675,
+    "max_drawdown": 391.56,
+    "spread_cost": -64.505,
+    "pnl_at_arrival_mid": -400.475,
+    "pnl_per_share_cents": -1.55716,
+    "net_pnl_ci": {
+     "estimate": -337.623,
+     "lo": -688.805,
+     "hi": 12.5847,
+     "se": 185.668,
+     "p": 0.061969,
+     "blocks": 35
+    },
+    "symbols_profitable": 5
+   },
+   {
+    "rule": "skew + forecast",
+    "half_spread": 3.0,
+    "queue": "pessimistic",
+    "net_pnl": -315.329,
+    "fees": 1.269,
+    "shares": 11738.0,
+    "fills": 177.0,
+    "orders": 32942.0,
+    "turnover": 1411500.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -3.45182,
+    "delay_ticks": -5.11361,
+    "spread_paid_ticks": 1.66178,
+    "markout_1s": 1.15211,
+    "markout_10s": -0.043406,
+    "fill_ratio": 0.00343482,
+    "max_drawdown": 335.829,
+    "spread_cost": 195.06,
+    "pnl_at_arrival_mid": -119.0,
+    "pnl_per_share_cents": -2.68639,
+    "net_pnl_ci": {
+     "estimate": -315.329,
+     "lo": -572.963,
+     "hi": -74.1561,
+     "se": 131.628,
+     "p": 0.015992,
+     "blocks": 35
+    },
+    "symbols_profitable": 1
+   },
+   {
+    "rule": "skew + forecast",
+    "half_spread": 3.0,
+    "queue": "exact",
+    "net_pnl": -325.736,
+    "fees": 1.206,
+    "shares": 11808.0,
+    "fills": 176.0,
+    "orders": 32810.0,
+    "turnover": 1415830.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -3.46007,
+    "delay_ticks": -5.13931,
+    "spread_paid_ticks": 1.67924,
+    "markout_1s": 1.20041,
+    "markout_10s": -0.00749492,
+    "fill_ratio": 0.00347638,
+    "max_drawdown": 346.236,
+    "spread_cost": 198.285,
+    "pnl_at_arrival_mid": -126.245,
+    "pnl_per_share_cents": -2.7586,
+    "net_pnl_ci": {
+     "estimate": -325.736,
+     "lo": -587.399,
+     "hi": -78.0909,
+     "se": 134.599,
+     "p": 0.0149925,
+     "blocks": 35
+    },
+    "symbols_profitable": 1
+   },
+   {
+    "rule": "skew + forecast",
+    "half_spread": 3.0,
+    "queue": "optimistic",
+    "net_pnl": -328.245,
+    "fees": 1.605,
+    "shares": 15472.0,
+    "fills": 224.0,
+    "orders": 32933.0,
+    "turnover": 1921250.0,
+    "unliquidated": 0.0,
+    "shortfall_ticks": -3.39633,
+    "delay_ticks": -4.01632,
+    "spread_paid_ticks": 0.619991,
+    "markout_1s": 0.801351,
+    "markout_10s": -0.26144,
+    "fill_ratio": 0.00453557,
+    "max_drawdown": 348.745,
+    "spread_cost": 95.925,
+    "pnl_at_arrival_mid": -230.715,
+    "pnl_per_share_cents": -2.12154,
+    "net_pnl_ci": {
+     "estimate": -328.245,
+     "lo": -621.72,
+     "hi": -60.8825,
+     "se": 143.954,
+     "p": 0.021989,
+     "blocks": 35
+    },
+    "symbols_profitable": 1
    }
   ],
   "chosen_half_spreads": {
-   "symmetric": 8.0,
-   "inventory skew": 8.0,
-   "skew + forecast": 8.0
+   "symmetric": 2.0,
+   "inventory skew": 3.0,
+   "skew + forecast": 3.0
   },
+  "tuning": [
+   {
+    "rule": "symmetric",
+    "tried": [
+     {
+      "half_spread": 0.5,
+      "fills": 1074,
+      "net": -1570.58
+     },
+     {
+      "half_spread": 1.0,
+      "fills": 626,
+      "net": -1143.94
+     },
+     {
+      "half_spread": 1.5,
+      "fills": 343,
+      "net": -703.042
+     },
+     {
+      "half_spread": 2.0,
+      "fills": 219,
+      "net": -493.137
+     },
+     {
+      "half_spread": 3.0,
+      "fills": 99,
+      "net": -346.808
+     },
+     {
+      "half_spread": 4.0,
+      "fills": 65,
+      "net": -271.461
+     },
+     {
+      "half_spread": 6.0,
+      "fills": 31,
+      "net": -210.663
+     },
+     {
+      "half_spread": 8.0,
+      "fills": 1,
+      "net": -18.3
+     }
+    ]
+   },
+   {
+    "rule": "inventory skew",
+    "tried": [
+     {
+      "half_spread": 0.5,
+      "fills": 1296,
+      "net": -1584.16
+     },
+     {
+      "half_spread": 1.0,
+      "fills": 791,
+      "net": -1045.63
+     },
+     {
+      "half_spread": 1.5,
+      "fills": 460,
+      "net": -777.714
+     },
+     {
+      "half_spread": 2.0,
+      "fills": 283,
+      "net": -614.202
+     },
+     {
+      "half_spread": 3.0,
+      "fills": 120,
+      "net": -380.21
+     },
+     {
+      "half_spread": 4.0,
+      "fills": 70,
+      "net": -328.614
+     },
+     {
+      "half_spread": 6.0,
+      "fills": 26,
+      "net": -139.168
+     },
+     {
+      "half_spread": 8.0,
+      "fills": 2,
+      "net": 4.0
+     }
+    ]
+   },
+   {
+    "rule": "skew + forecast",
+    "tried": [
+     {
+      "half_spread": 0.5,
+      "fills": 1181,
+      "net": -1353.35
+     },
+     {
+      "half_spread": 1.0,
+      "fills": 682,
+      "net": -899.078
+     },
+     {
+      "half_spread": 1.5,
+      "fills": 390,
+      "net": -671.341
+     },
+     {
+      "half_spread": 2.0,
+      "fills": 249,
+      "net": -505.743
+     },
+     {
+      "half_spread": 3.0,
+      "fills": 110,
+      "net": -358.73
+     },
+     {
+      "half_spread": 4.0,
+      "fills": 61,
+      "net": -280.694
+     },
+     {
+      "half_spread": 6.0,
+      "fills": 12,
+      "net": -13.603
+     },
+     {
+      "half_spread": 8.0,
+      "fills": 0,
+      "net": 0.0
+     }
+    ]
+   }
+  ],
   "paired": [
    {
     "a": "inventory skew",
     "b": "symmetric",
     "queue": "pessimistic",
     "difference": {
-     "estimate": 1.649,
-     "lo": -112.894,
-     "hi": 109.639,
-     "se": 55.6005,
-     "p": 0.976512,
+     "estimate": 310.172,
+     "lo": -63.1577,
+     "hi": 657.34,
+     "se": 185.965,
+     "p": 0.0954523,
      "blocks": 35
     }
    },
@@ -654,11 +792,11 @@
     "b": "inventory skew",
     "queue": "pessimistic",
     "difference": {
-     "estimate": -8.498,
-     "lo": -92.2573,
-     "hi": 69.3951,
-     "se": 41.1522,
-     "p": 0.83958,
+     "estimate": 95.503,
+     "lo": -70.7041,
+     "hi": 266.605,
+     "se": 86.6993,
+     "p": 0.281359,
      "blocks": 35
     }
    },
@@ -667,11 +805,11 @@
     "b": "symmetric",
     "queue": "exact",
     "difference": {
-     "estimate": 1.649,
-     "lo": -112.894,
-     "hi": 109.639,
-     "se": 55.6005,
-     "p": 0.976512,
+     "estimate": 265.772,
+     "lo": -121.651,
+     "hi": 618.835,
+     "se": 192.135,
+     "p": 0.165417,
      "blocks": 35
     }
    },
@@ -680,11 +818,11 @@
     "b": "inventory skew",
     "queue": "exact",
     "difference": {
-     "estimate": -8.498,
-     "lo": -92.2573,
-     "hi": 69.3951,
-     "se": 41.1522,
-     "p": 0.83958,
+     "estimate": 85.096,
+     "lo": -77.1919,
+     "hi": 251.272,
+     "se": 85.3707,
+     "p": 0.327336,
      "blocks": 35
     }
    },
@@ -693,11 +831,11 @@
     "b": "symmetric",
     "queue": "optimistic",
     "difference": {
-     "estimate": 5.649,
-     "lo": -110.479,
-     "hi": 117.667,
-     "se": 57.6452,
-     "p": 0.930535,
+     "estimate": 296.213,
+     "lo": -200.793,
+     "hi": 773.017,
+     "se": 253.741,
+     "p": 0.245877,
      "blocks": 35
     }
    },
@@ -706,11 +844,11 @@
     "b": "inventory skew",
     "queue": "optimistic",
     "difference": {
-     "estimate": -10.798,
-     "lo": -67.8678,
-     "hi": 50.3191,
-     "se": 30.5998,
-     "p": 0.715642,
+     "estimate": 9.378,
+     "lo": -210.386,
+     "hi": 225.971,
+     "se": 111.778,
+     "p": 0.929535,
      "blocks": 35
     }
    }
@@ -719,204 +857,204 @@
    {
     "rule": "inventory skew",
     "latency_s": 0.0,
-    "net_pnl": 13.288,
-    "shares": 378.0,
-    "markout_1s": -0.253968,
-    "markout_10s": -0.604497,
-    "fill_ratio": 0.000100352,
+    "net_pnl": -435.552,
+    "shares": 17010.0,
+    "markout_1s": 1.30529,
+    "markout_10s": 0.0479424,
+    "fill_ratio": 0.00488913,
     "net_pnl_ci": {
-     "estimate": 13.288,
-     "lo": -61.7482,
-     "hi": 95.0992,
-     "se": 39.7811,
-     "p": 0.732134,
+     "estimate": -435.552,
+     "lo": -759.285,
+     "hi": -123.217,
+     "se": 165.229,
+     "p": 0.00849575,
      "blocks": 35
     }
    },
    {
     "rule": "skew + forecast",
     "latency_s": 0.0,
-    "net_pnl": 0.0,
-    "shares": 0.0,
-    "markout_1s": 0.0,
-    "markout_10s": 0.0,
-    "fill_ratio": 0.0,
+    "net_pnl": -327.196,
+    "shares": 11402.0,
+    "markout_1s": 1.04429,
+    "markout_10s": -0.14208,
+    "fill_ratio": 0.00325094,
     "net_pnl_ci": {
-     "estimate": 0.0,
-     "lo": 0.0,
-     "hi": 0.0,
-     "se": 0.0,
-     "p": 1.0,
+     "estimate": -327.196,
+     "lo": -592.534,
+     "hi": -93.0596,
+     "se": 127.114,
+     "p": 0.0069965,
      "blocks": 35
     }
    },
    {
     "rule": "inventory skew",
     "latency_s": 0.0001,
-    "net_pnl": 13.288,
-    "shares": 378.0,
-    "markout_1s": -0.253968,
-    "markout_10s": -0.604497,
-    "fill_ratio": 0.000100352,
+    "net_pnl": -387.507,
+    "shares": 16828.0,
+    "markout_1s": 1.39999,
+    "markout_10s": 0.193249,
+    "fill_ratio": 0.00490682,
     "net_pnl_ci": {
-     "estimate": 13.288,
-     "lo": -61.7482,
-     "hi": 95.0992,
-     "se": 39.7811,
-     "p": 0.732134,
+     "estimate": -387.507,
+     "lo": -717.485,
+     "hi": -71.5728,
+     "se": 167.927,
+     "p": 0.021989,
      "blocks": 35
     }
    },
    {
     "rule": "skew + forecast",
     "latency_s": 0.0001,
-    "net_pnl": 0.0,
-    "shares": 0.0,
-    "markout_1s": 0.0,
-    "markout_10s": 0.0,
-    "fill_ratio": 0.0,
+    "net_pnl": -309.076,
+    "shares": 11454.0,
+    "markout_1s": 1.07273,
+    "markout_10s": -0.055963,
+    "fill_ratio": 0.0032801,
     "net_pnl_ci": {
-     "estimate": 0.0,
-     "lo": 0.0,
-     "hi": 0.0,
-     "se": 0.0,
-     "p": 1.0,
+     "estimate": -309.076,
+     "lo": -556.702,
+     "hi": -74.5685,
+     "se": 124.903,
+     "p": 0.00849575,
      "blocks": 35
     }
    },
    {
     "rule": "inventory skew",
     "latency_s": 0.001,
-    "net_pnl": 22.561,
-    "shares": 476.0,
-    "markout_1s": -0.201681,
-    "markout_10s": -0.788866,
-    "fill_ratio": 8.50309e-05,
+    "net_pnl": -410.832,
+    "shares": 17522.0,
+    "markout_1s": 1.38318,
+    "markout_10s": 0.0452574,
+    "fill_ratio": 0.00509903,
     "net_pnl_ci": {
-     "estimate": 22.561,
-     "lo": -87.4797,
-     "hi": 140.156,
-     "se": 58.7418,
-     "p": 0.685157,
+     "estimate": -410.832,
+     "lo": -753.984,
+     "hi": -92.1279,
+     "se": 170.249,
+     "p": 0.0149925,
      "blocks": 35
     }
    },
    {
     "rule": "skew + forecast",
     "latency_s": 0.001,
-    "net_pnl": 14.063,
-    "shares": 98.0,
-    "markout_1s": 0.0,
-    "markout_10s": -1.5,
-    "fill_ratio": 1.46821e-05,
+    "net_pnl": -325.736,
+    "shares": 11808.0,
+    "markout_1s": 1.20041,
+    "markout_10s": -0.00749492,
+    "fill_ratio": 0.00347638,
     "net_pnl_ci": {
-     "estimate": 14.063,
-     "lo": -25.1431,
-     "hi": 54.3483,
-     "se": 20.0611,
-     "p": 0.473763,
+     "estimate": -325.736,
+     "lo": -587.399,
+     "hi": -78.0909,
+     "se": 134.599,
+     "p": 0.0149925,
      "blocks": 35
     }
    },
    {
     "rule": "inventory skew",
     "latency_s": 0.01,
-    "net_pnl": 17.214,
-    "shares": 394.0,
-    "markout_1s": -0.0571066,
-    "markout_10s": 0.228426,
-    "fill_ratio": 0.000102758,
+    "net_pnl": -311.238,
+    "shares": 18580.0,
+    "markout_1s": 1.54954,
+    "markout_10s": 0.15218,
+    "fill_ratio": 0.00544769,
     "net_pnl_ci": {
-     "estimate": 17.214,
-     "lo": -62.361,
-     "hi": 103.462,
-     "se": 42.3203,
-     "p": 0.68016,
+     "estimate": -311.238,
+     "lo": -651.106,
+     "hi": 13.9719,
+     "se": 172.504,
+     "p": 0.0674663,
      "blocks": 35
     }
    },
    {
     "rule": "skew + forecast",
     "latency_s": 0.01,
-    "net_pnl": 14.063,
-    "shares": 98.0,
-    "markout_1s": 0.0,
-    "markout_10s": -1.5,
-    "fill_ratio": 1.4705e-05,
+    "net_pnl": -275.383,
+    "shares": 13252.0,
+    "markout_1s": 1.32542,
+    "markout_10s": 0.0791579,
+    "fill_ratio": 0.00377841,
     "net_pnl_ci": {
-     "estimate": 14.063,
-     "lo": -25.1431,
-     "hi": 54.3483,
-     "se": 20.0611,
-     "p": 0.473763,
+     "estimate": -275.383,
+     "lo": -523.788,
+     "hi": -37.8948,
+     "se": 126.686,
+     "p": 0.025987,
      "blocks": 35
     }
    },
    {
     "rule": "inventory skew",
     "latency_s": 0.1,
-    "net_pnl": 75.973,
-    "shares": 548.0,
-    "markout_1s": 0.752737,
-    "markout_10s": 1.38595,
-    "fill_ratio": 0.000110649,
+    "net_pnl": -240.206,
+    "shares": 19994.0,
+    "markout_1s": 1.64679,
+    "markout_10s": 0.357632,
+    "fill_ratio": 0.00679532,
     "net_pnl_ci": {
-     "estimate": 75.973,
-     "lo": -20.607,
-     "hi": 176.448,
-     "se": 51.2306,
-     "p": 0.14043,
+     "estimate": -240.206,
+     "lo": -583.096,
+     "hi": 70.0476,
+     "se": 166.924,
+     "p": 0.151424,
      "blocks": 35
     }
    },
    {
     "rule": "skew + forecast",
     "latency_s": 0.1,
-    "net_pnl": 18.801,
-    "shares": 246.0,
-    "markout_1s": 0.0914634,
-    "markout_10s": 0.764228,
-    "fill_ratio": 4.21392e-05,
+    "net_pnl": -228.153,
+    "shares": 14506.0,
+    "markout_1s": 1.47112,
+    "markout_10s": 0.180374,
+    "fill_ratio": 0.00486121,
     "net_pnl_ci": {
-     "estimate": 18.801,
-     "lo": -37.157,
-     "hi": 78.3507,
-     "se": 29.9384,
-     "p": 0.531734,
+     "estimate": -228.153,
+     "lo": -519.253,
+     "hi": 54.1531,
+     "se": 144.509,
+     "p": 0.118441,
      "blocks": 35
     }
    },
    {
     "rule": "inventory skew",
     "latency_s": 1.0,
-    "net_pnl": 5.218,
-    "shares": 868.0,
-    "markout_1s": 0.509793,
-    "markout_10s": 0.96947,
-    "fill_ratio": 0.000359349,
+    "net_pnl": -430.637,
+    "shares": 30268.0,
+    "markout_1s": 0.854351,
+    "markout_10s": 0.244681,
+    "fill_ratio": 0.0168448,
     "net_pnl_ci": {
-     "estimate": 5.218,
-     "lo": -97.9932,
-     "hi": 101.365,
-     "se": 51.2767,
-     "p": 0.91904,
+     "estimate": -430.637,
+     "lo": -764.591,
+     "hi": -108.113,
+     "se": 170.561,
+     "p": 0.0149925,
      "blocks": 35
     }
    },
    {
     "rule": "skew + forecast",
     "latency_s": 1.0,
-    "net_pnl": 4.361,
-    "shares": 606.0,
-    "markout_1s": 0.532178,
-    "markout_10s": 1.80363,
-    "fill_ratio": 0.000168446,
+    "net_pnl": -438.923,
+    "shares": 24522.0,
+    "markout_1s": 0.775039,
+    "markout_10s": 0.165035,
+    "fill_ratio": 0.0134814,
     "net_pnl_ci": {
-     "estimate": 4.361,
-     "lo": -108.549,
-     "hi": 110.261,
-     "se": 57.1493,
-     "p": 0.94003,
+     "estimate": -438.923,
+     "lo": -708.429,
+     "hi": -184.225,
+     "se": 136.37,
+     "p": 0.00349825,
      "blocks": 35
     }
    }
@@ -924,25 +1062,25 @@
   "markout_curve": [
    {
     "horizon_s": 0.1,
-    "ticks": -0.436396
+    "ticks": 0.972498
    },
    {
     "horizon_s": 1.0,
-    "ticks": -0.339223
+    "ticks": 1.44158
    },
    {
     "horizon_s": 5.0,
-    "ticks": -1.98057
+    "ticks": 0.619194
    },
    {
     "horizon_s": 10.0,
-    "ticks": -1.32686
+    "ticks": 0.0429734
    },
    {
     "horizon_s": 30.0,
-    "ticks": -2.31272
+    "ticks": 0.168093
    }
   ],
-  "maker_fills": 5
+  "maker_fills": 228
  }
 }

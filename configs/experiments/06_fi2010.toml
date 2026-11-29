@@ -1,8 +1,8 @@
 kind = "fi2010"
-horizons = [10, 50, 100]
+horizons = [10, 50]
 window = 100
-epochs = 8
+epochs = 6
 patience = 2
-batch = 128
+batch = 64
 lr = 1e-3
 seed = 0
