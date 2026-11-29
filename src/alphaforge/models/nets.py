@@ -10,6 +10,21 @@ import numpy as np
 import torch
 from torch import nn
 
+# Inference batch. The wide convolution outputs of one batch of 4096 take several gigabytes.
+EVAL_BATCH = 256
+
+
+def release() -> None:
+    """Hands cached accelerator memory back, so that one model's peak is not kept by the next."""
+    if torch.backends.mps.is_available():
+        torch.mps.empty_cache()
+
+
+def limit_memory(fraction: float = 0.25) -> None:
+    """Fails rather than swaps: past this share of the recommended working set MPS raises."""
+    if torch.backends.mps.is_available():
+        torch.mps.set_per_process_memory_fraction(fraction)
+
 
 def device(prefer: str = "auto") -> torch.device:
     if prefer == "auto":
@@ -202,7 +217,7 @@ def fit_windows(
         return ((m(win(r)) - t[r]) ** 2).mean()
 
     def val(m):
-        s = sum(((m(win(r)) - t[r]) ** 2).sum().item() for r in va.split(4096))
+        s = sum(((m(win(r)) - t[r]) ** 2).sum().item() for r in va.split(EVAL_BATCH))
         return s / (len(va) * t.shape[1])
 
     return train_loop(model, cfg, len(tr), loss, val)
@@ -211,7 +226,7 @@ def fit_windows(
 @torch.no_grad()
 def predict_windows(model, win: Windows, rows, dev) -> np.ndarray:
     r = torch.as_tensor(rows, device=dev)
-    return torch.cat([model(win(k)).cpu() for k in r.split(4096)]).numpy().astype(np.float64)
+    return torch.cat([model(win(k)).cpu() for k in r.split(EVAL_BATCH)]).numpy().astype(np.float64)
 
 
 # ---- latency-conditioned ensemble -----------------------------------------------------------

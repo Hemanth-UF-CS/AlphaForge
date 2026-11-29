@@ -4,4 +4,5 @@ first_test = 0.42
 seed = 11
 ridge_repeats = 20
 tree_repeats = 5
+random_directions = 200
 seeds = [1, 2, 3]

@@ -1,4 +1,5 @@
 kind = "policies"
+forecast = "net"
 lot = 100
 max_lots = 3
 # $0.0030 a share, the Reg NMS access fee cap

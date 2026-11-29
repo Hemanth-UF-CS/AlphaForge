@@ -1,0 +1,10 @@
+kind = "portfolio"
+seed = 3
+assets = 40
+lengths = [50, 80, 160, 400, 1000]
+repeats = 100
+periods = 1500
+gamma = 20.0
+bar_seconds = 10
+lookbacks = [30, 60, 120, 228]
+var_window = 120

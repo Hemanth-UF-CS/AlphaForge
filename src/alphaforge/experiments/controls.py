@@ -114,6 +114,26 @@ def controls(run: Run) -> None:
         "bh_discoveries": int((multiple.benjamini_hochberg(np.array(ps)) < 0.1).sum()),
     }
 
+    # What "significant" means for a fit to wrong labels. A linear score with random weights is a
+    # random mixture of informative features, so on the real ones it usually does correlate with the
+    # future, with a random sign. On noise features the same test must reject at its nominal rate.
+    rows = np.concatenate([f.test for f in fs])
+    yr = np.clip(sc0.y(p, rows), -CLIP, CLIP)[:, h1]
+    rand: dict[str, list] = {"real features": [], "noise features": []}
+    for label, x in (("real features", sc0.x(p, rows)), ("noise features", noise[rows])):
+        for _ in range(c["random_directions"]):
+            q = x @ rng.standard_normal(x.shape[1])
+            rand[label].append(bs.ic(p.ts[rows], q, yr, BLOCK_NS, n_draws=400))
+    out["random_directions"] = {
+        k: {
+            "draws": len(v),
+            "share_significant_5pct": float(np.mean([i.p < 0.05 for i in v])),
+            "ic_mean": float(np.mean([i.estimate for i in v])),
+            "ic_sd": float(np.std([i.estimate for i in v])),
+        }
+        for k, v in rand.items()
+    }
+
     # Positive control: one feature that is the future plus noise at a tenth of the strength.
     leak = p.x.copy()
     lab = p.y[:, h1, 0] / sc0.y_scale[p.sym][:, h1]
@@ -135,7 +155,9 @@ def synthetic_market(signal: float, seed: int) -> dict:
     """The whole pipeline on zero-intelligence flow with a latent tilt of known strength. The test is
     on the part of the latent state that trading reveals, with everything else mechanical."""
     with tempfile.TemporaryDirectory() as d:
-        cfg = synthetic.ZIConfig(events=60_000, seconds=2400.0, seed=seed, signal=signal)
+        cfg = synthetic.ZIConfig(
+            events=60_000, seconds=2400.0, seed=seed, signal=signal, signal_tau=60.0
+        )
         synthetic.generate(Path(d) / "s.itch", cfg)
         _core.convert_itch(f"{d}/s.itch", f"{d}/s.afmd", list(cfg.symbols))
         events = {s: afmd.read_symbol(Path(d) / "s.afmd", s) for s in cfg.symbols}
@@ -148,7 +170,7 @@ def synthetic_market(signal: float, seed: int) -> dict:
         y = np.clip(o.y, -CLIP, CLIP)
         out[name] = [
             bs.ic(p.ts[o.rows], o.pred["m"][:, j], y[:, j], 30_000_000_000, n_draws=500).row()
-            for j in (1, 2, 3)
+            for j in (2, 3, 4, 5)
         ]
     return out
 

@@ -90,6 +90,7 @@ def deep(run: Run) -> None:
     c = run.config
     run.use_day("dev")
     dev = nets.device(c.get("device", "auto"))
+    nets.limit_memory()
     p = panel.load("dev")
     events = panel.load_events("dev")
     fs = baselines.folds(p, c)
@@ -127,7 +128,11 @@ def deep(run: Run) -> None:
                 model = make()
                 t = time.time()
                 cfg = nets.TrainConfig(
-                    epochs=c["epochs"], batch=c["batch"], seed=seed, patience=2, device=dev.type
+                    epochs=c["epochs"],
+                    batch=c["cnn_batch"] if name.startswith("CNN") else c["batch"],
+                    seed=seed,
+                    patience=2,
+                    device=dev.type,
                 )
                 fit = nets.fit_windows(model, win, y, f.train, f.valid, cfg)
                 q = nets.predict_windows(model, win, f.test, dev)
@@ -145,6 +150,7 @@ def deep(run: Run) -> None:
                     }
                 )
                 print(info[-1], flush=True)
+                nets.release()
             preds[name].append(acc)
             del win
     o = base
@@ -213,6 +219,7 @@ def fi2010_experiment(run: Run) -> None:
     normalisation, ten-level book, hundred-event windows. Fewer epochs and one seed."""
     c = run.config
     dev = nets.device(c.get("device", "auto"))
+    nets.limit_memory()
     root = Path("data/fi2010")
     run.data["fi2010"] = (root / "manifest.json").read_text().strip()
     tr = fi2010.load(root, fi2010.TRAIN)
@@ -284,6 +291,7 @@ def fi2010_experiment(run: Run) -> None:
                 {"horizon": k, "model": name} | _fi_scores(r["prob"], ys.astype(int)) | r["info"]
             )
             print(out[-1], flush=True)
+            nets.release()
     run.log(
         train=len(train), valid=len(valid), test=len(test), scores=out,
         note="one seed, few epochs; not the paper's training budget",
@@ -313,13 +321,13 @@ def _fi_net(c, dev, make, st, se, train, valid, test, yt, yv, ys) -> dict:
     fit = nets.train_loop(
         model, cfg, len(train),
         lambda m, k: ce(m(wt(k)), lt[k]),
-        lambda m: sum(ce(m(wv(k)), lv[k], reduction="sum").item() for k in iv.split(2048)) / len(iv),
+        lambda m: sum(ce(m(wv(k)), lv[k], reduction="sum").item() for k in iv.split(nets.EVAL_BATCH)) / len(iv),
     )  # fmt: skip
     with torch.no_grad():
         logits = torch.cat(
-            [model(ws(k)).cpu() for k in torch.arange(len(test), device=dev).split(2048)]
+            [model(ws(k)).cpu() for k in torch.arange(len(test), device=dev).split(nets.EVAL_BATCH)]
         )
-        vlog = torch.cat([model(wv(k)).cpu() for k in iv.split(2048)])
+        vlog = torch.cat([model(wv(k)).cpu() for k in iv.split(nets.EVAL_BATCH)])
     # Temperature on the validation block: the cheapest fix for overconfident networks.
     temps = np.linspace(0.5, 3, 51)
     losses = [ce(vlog / tt, lv.cpu()).item() for tt in temps]

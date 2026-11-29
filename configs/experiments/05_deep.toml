@@ -6,5 +6,6 @@ seeds = [0, 1, 2]
 cnn_seeds = [0]
 epochs = 8
 batch = 512
+cnn_batch = 128
 feature_steps = 16
 event_steps = 48

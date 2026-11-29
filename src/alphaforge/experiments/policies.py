@@ -162,6 +162,11 @@ def policies(run: Run) -> None:
     p = panel.load("dev")
     events = panel.load_events("dev")
     s = Surface.load(oof_path("dev"))
+    if c["forecast"] == "trees":
+        # Means of the boosted trees, uncertainty still from the ensemble.
+        d = np.load(oof_path("dev-trees"))
+        assert np.array_equal(d["rows"], s.rows)
+        s.mu = d["mu"]
     base = {"lot": c["lot"], "max_lots": c["max_lots"], "fee_take": c["fee_take"]}
     lat_ns = p.latencies
     ref = lat_ns.index(int(c["tuning_latency_ns"]))

@@ -1,0 +1,5385 @@
+{
+ "name": "07_latency",
+ "config": {
+  "kind": "latency",
+  "folds": 4,
+  "first_test": 0.42,
+  "members": 5,
+  "epochs": 25,
+  "seed": 0
+ },
+ "config_sha256": "c6ff3a8360695c2deca25a6f972f0293ce615e413efd89063587d0aa3d2847b2",
+ "data_sha256": {
+  "itch/20190730": "e67ce834ab119399aa0798cee0c7d1592c9585b4e15f6c980b408cc15e9c25dc",
+  "events/dev/AAPL.parquet": "59ba758f793178990bcbe0c92aa1409daa2e158814a51f72c27b879ba07e8c72",
+  "events/dev/GDX.parquet": "4484ba9360c25000f644faddf6e00239917f86da44d7f4667bb1fe1e683d02f0",
+  "events/dev/IWM.parquet": "a61ebdabf5ceba9b66ec10f6cb293291c5e635c1d776383911a083a77ef807eb",
+  "events/dev/MSFT.parquet": "abe9bd17e22b4c9a36d3074fd48280bdea8469ce3b421a77b4bab629448ada6d",
+  "events/dev/QQQ.parquet": "a19199a2a87f6af69a26c76f72d3a13fdf5a1d2f429ca55cf3681825d501d89b",
+  "events/dev/SPY.parquet": "d3e28aab37b3acd1492e562eababa34834ea92112edb996861a7d07f87cb889e",
+  "events/dev/TNA.parquet": "6384d901378e046507d313fbf6380d136db5a90e8e8aa170bf60cdfc60a6ebba",
+  "events/dev/TQQQ.parquet": "7507a3ac3208bb627b9a73052fec42e89f70c97d8cd267b8e8748a3e2c85a3b7",
+  "events/dev/TVIX.parquet": "f8043cdb0d2603323f3264f0a3a9fd4436fa60d50b1990df36dec8a3f4d940eb",
+  "events/dev/UVXY.parquet": "253c55ee03a64edb010d9f5dad08e521bc3a0f1d89189e0fea0ae0d594618402",
+  "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
+  "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
+ },
+ "source_sha256": "587893820e8c266382cfdc75ffb40044a7e55c54de117c88e27de15196fbf6e1",
+ "git_commit": "658033a3fd32edf508d406502ccc14ece7583f7a",
+ "git_dirty": true,
+ "seconds": 770.4,
+ "platform": "Darwin-arm64",
+ "python": "3.12.5",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0",
+  "cvxpy": "1.9.4"
+ },
+ "metrics": {
+  "rows": 58007,
+  "scores": [
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.275906,
+     "lo": 0.263795,
+     "hi": 0.288361,
+     "se": 0.00617592,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.06341,
+     "lo": 0.059256,
+     "hi": 0.0675425,
+     "se": 0.00213711,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 0.5,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.227706,
+     "lo": 0.216341,
+     "hi": 0.239188,
+     "se": 0.00601589,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0477768,
+     "lo": 0.0441534,
+     "hi": 0.0513296,
+     "se": 0.00186511,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 0.5,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.172908,
+     "lo": 0.159325,
+     "hi": 0.18764,
+     "se": 0.00688199,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0299242,
+     "lo": 0.0254333,
+     "hi": 0.0346474,
+     "se": 0.00226422,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 0.5,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.143935,
+     "lo": 0.130986,
+     "hi": 0.157143,
+     "se": 0.00658836,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0202512,
+     "lo": 0.0159061,
+     "hi": 0.0246261,
+     "se": 0.00224677,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0891426,
+     "lo": 0.0789768,
+     "hi": 0.0995063,
+     "se": 0.00526801,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.000962465,
+     "lo": -0.00295637,
+     "hi": 0.00467605,
+     "se": 0.00198366,
+     "p": 0.612388,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0235404,
+     "lo": 0.00987231,
+     "hi": 0.0374153,
+     "se": 0.00710885,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0195342,
+     "lo": -0.0254821,
+     "hi": -0.0138114,
+     "se": 0.00295764,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.273551,
+     "lo": 0.258199,
+     "hi": 0.291462,
+     "se": 0.00834833,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0650334,
+     "lo": 0.0594638,
+     "hi": 0.0709109,
+     "se": 0.00289439,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 1.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.23225,
+     "lo": 0.216832,
+     "hi": 0.249915,
+     "se": 0.00840502,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0502283,
+     "lo": 0.0447797,
+     "hi": 0.0560122,
+     "se": 0.00285655,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 1.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.183873,
+     "lo": 0.166738,
+     "hi": 0.203682,
+     "se": 0.00916185,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0333359,
+     "lo": 0.0273352,
+     "hi": 0.0401548,
+     "se": 0.0031946,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 1.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.157715,
+     "lo": 0.141467,
+     "hi": 0.176158,
+     "se": 0.00867442,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0244004,
+     "lo": 0.0185613,
+     "hi": 0.0309793,
+     "se": 0.00305044,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.111045,
+     "lo": 0.0964754,
+     "hi": 0.12549,
+     "se": 0.00747751,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00841297,
+     "lo": 0.00293872,
+     "hi": 0.0136872,
+     "se": 0.0027556,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0345601,
+     "lo": 0.0193939,
+     "hi": 0.0511144,
+     "se": 0.00808462,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0155534,
+     "lo": -0.0212671,
+     "hi": -0.00942737,
+     "se": 0.00308494,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.203871,
+     "lo": 0.179889,
+     "hi": 0.22671,
+     "se": 0.0120815,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.041383,
+     "lo": 0.0321468,
+     "hi": 0.050677,
+     "se": 0.00485944,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 5.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.179533,
+     "lo": 0.155171,
+     "hi": 0.202308,
+     "se": 0.0121459,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0320727,
+     "lo": 0.0229303,
+     "hi": 0.041216,
+     "se": 0.00476623,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 5.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.152488,
+     "lo": 0.127608,
+     "hi": 0.175065,
+     "se": 0.0121285,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.022148,
+     "lo": 0.012891,
+     "hi": 0.0309524,
+     "se": 0.0046386,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 5.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.137072,
+     "lo": 0.111888,
+     "hi": 0.158954,
+     "se": 0.0120757,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0169077,
+     "lo": 0.0080522,
+     "hi": 0.0251417,
+     "se": 0.00445673,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.112649,
+     "lo": 0.0881339,
+     "hi": 0.134481,
+     "se": 0.0117804,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00841272,
+     "lo": 4.9854e-05,
+     "hi": 0.0161898,
+     "se": 0.00420509,
+     "p": 0.041958,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0584822,
+     "lo": 0.0377105,
+     "hi": 0.0767628,
+     "se": 0.0103418,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00962728,
+     "lo": -0.0165431,
+     "hi": -0.00327421,
+     "se": 0.00355371,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.142769,
+     "lo": 0.112706,
+     "hi": 0.175712,
+     "se": 0.0163568,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0147681,
+     "lo": 0.00129641,
+     "hi": 0.0290873,
+     "se": 0.00721397,
+     "p": 0.036963,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 10.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.126395,
+     "lo": 0.0965551,
+     "hi": 0.159757,
+     "se": 0.0162554,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00817194,
+     "lo": -0.00523275,
+     "hi": 0.0222548,
+     "se": 0.00711276,
+     "p": 0.253746,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 10.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.10785,
+     "lo": 0.0774449,
+     "hi": 0.140469,
+     "se": 0.0161152,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.000946238,
+     "lo": -0.0124288,
+     "hi": 0.014745,
+     "se": 0.00699761,
+     "p": 0.882118,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 10.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0970058,
+     "lo": 0.0675617,
+     "hi": 0.127675,
+     "se": 0.0157657,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00276791,
+     "lo": -0.0158847,
+     "hi": 0.0100902,
+     "se": 0.00675002,
+     "p": 0.691309,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0800765,
+     "lo": 0.050853,
+     "hi": 0.109037,
+     "se": 0.015423,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00902171,
+     "lo": -0.0215566,
+     "hi": 0.00275076,
+     "se": 0.00642583,
+     "p": 0.161838,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0442756,
+     "lo": 0.0168414,
+     "hi": 0.0734439,
+     "se": 0.014886,
+     "p": 0.001998,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0226276,
+     "lo": -0.0355251,
+     "hi": -0.0110282,
+     "se": 0.00619561,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.0423486,
+     "lo": -0.0100025,
+     "hi": 0.10112,
+     "se": 0.0287033,
+     "p": 0.134865,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0465176,
+     "lo": -0.0806879,
+     "hi": -0.0133757,
+     "se": 0.0168741,
+     "p": 0.00899101,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 30.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.036393,
+     "lo": -0.016873,
+     "hi": 0.0951755,
+     "se": 0.0286268,
+     "p": 0.187812,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0492472,
+     "lo": -0.083159,
+     "hi": -0.0163493,
+     "se": 0.0167506,
+     "p": 0.003996,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 30.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0288499,
+     "lo": -0.0241066,
+     "hi": 0.0877902,
+     "se": 0.0286137,
+     "p": 0.295704,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0527834,
+     "lo": -0.0869531,
+     "hi": -0.0197878,
+     "se": 0.0167076,
+     "p": 0.002997,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 30.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0235359,
+     "lo": -0.0303456,
+     "hi": 0.0830644,
+     "se": 0.0288241,
+     "p": 0.420579,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0550696,
+     "lo": -0.0888917,
+     "hi": -0.0220475,
+     "se": 0.0167327,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.017299,
+     "lo": -0.038072,
+     "hi": 0.0778535,
+     "se": 0.0290159,
+     "p": 0.575425,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0581185,
+     "lo": -0.0922192,
+     "hi": -0.0254539,
+     "se": 0.0167531,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0054735,
+     "lo": -0.0490961,
+     "hi": 0.0624509,
+     "se": 0.0282297,
+     "p": 0.864136,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0635907,
+     "lo": -0.0972923,
+     "hi": -0.0318884,
+     "se": 0.0164833,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.0456432,
+     "lo": -0.029859,
+     "hi": 0.128615,
+     "se": 0.0399875,
+     "p": 0.252747,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0669485,
+     "lo": -0.130513,
+     "hi": -0.0063037,
+     "se": 0.0303764,
+     "p": 0.031968,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 60.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.0432647,
+     "lo": -0.0319424,
+     "hi": 0.126089,
+     "se": 0.0398794,
+     "p": 0.274725,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.068594,
+     "lo": -0.132396,
+     "hi": -0.00765299,
+     "se": 0.0303481,
+     "p": 0.030969,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 60.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0396746,
+     "lo": -0.0355911,
+     "hi": 0.121745,
+     "se": 0.0398156,
+     "p": 0.31968,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.071023,
+     "lo": -0.135432,
+     "hi": -0.0107642,
+     "se": 0.0304039,
+     "p": 0.021978,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 60.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0371212,
+     "lo": -0.0388691,
+     "hi": 0.11983,
+     "se": 0.0398263,
+     "p": 0.350649,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0727225,
+     "lo": -0.137435,
+     "hi": -0.0135013,
+     "se": 0.0304908,
+     "p": 0.018981,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0330094,
+     "lo": -0.0428088,
+     "hi": 0.115471,
+     "se": 0.0396364,
+     "p": 0.413586,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0756832,
+     "lo": -0.140715,
+     "hi": -0.016106,
+     "se": 0.0304994,
+     "p": 0.011988,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0287134,
+     "lo": -0.0467362,
+     "hi": 0.110313,
+     "se": 0.0396175,
+     "p": 0.473526,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0783598,
+     "lo": -0.143908,
+     "hi": -0.0187177,
+     "se": 0.0307196,
+     "p": 0.00899101,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.284415,
+     "lo": 0.273691,
+     "hi": 0.295307,
+     "se": 0.0055624,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0810258,
+     "lo": 0.074647,
+     "hi": 0.087408,
+     "se": 0.00326617,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.234128,
+     "lo": 0.221756,
+     "hi": 0.246228,
+     "se": 0.00630763,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0548096,
+     "lo": 0.0490763,
+     "hi": 0.0606736,
+     "se": 0.00297108,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.177086,
+     "lo": 0.16328,
+     "hi": 0.190126,
+     "se": 0.00658696,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0310053,
+     "lo": 0.0258803,
+     "hi": 0.0358106,
+     "se": 0.00246167,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.145064,
+     "lo": 0.133775,
+     "hi": 0.155988,
+     "se": 0.00560513,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0206932,
+     "lo": 0.0170968,
+     "hi": 0.0242033,
+     "se": 0.00178891,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.082567,
+     "lo": 0.0742716,
+     "hi": 0.0914483,
+     "se": 0.0043001,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00629006,
+     "lo": 0.00440469,
+     "hi": 0.008238,
+     "se": 0.00100015,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0131263,
+     "lo": 0.000768395,
+     "hi": 0.0247514,
+     "se": 0.00609543,
+     "p": 0.034965,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.000442418,
+     "lo": -0.00139825,
+     "hi": 0.000505922,
+     "se": 0.000480215,
+     "p": 0.351648,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.277154,
+     "lo": 0.26331,
+     "hi": 0.289975,
+     "se": 0.00666157,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0764957,
+     "lo": 0.0683741,
+     "hi": 0.0837633,
+     "se": 0.00390715,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.233119,
+     "lo": 0.218852,
+     "hi": 0.246829,
+     "se": 0.00699223,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0539159,
+     "lo": 0.0472539,
+     "hi": 0.0608793,
+     "se": 0.00340496,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.181807,
+     "lo": 0.16682,
+     "hi": 0.195911,
+     "se": 0.00739152,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0324189,
+     "lo": 0.0266054,
+     "hi": 0.0383058,
+     "se": 0.00294218,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.151032,
+     "lo": 0.137477,
+     "hi": 0.163267,
+     "se": 0.00651307,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0221386,
+     "lo": 0.0175527,
+     "hi": 0.0264672,
+     "se": 0.00227371,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0952349,
+     "lo": 0.08373,
+     "hi": 0.106809,
+     "se": 0.0059511,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00850193,
+     "lo": 0.00553921,
+     "hi": 0.0117554,
+     "se": 0.0015881,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0172223,
+     "lo": 0.00198524,
+     "hi": 0.0322319,
+     "se": 0.00753263,
+     "p": 0.018981,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.000554554,
+     "lo": -0.00193185,
+     "hi": 0.000889833,
+     "se": 0.000717831,
+     "p": 0.426573,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.200413,
+     "lo": 0.180898,
+     "hi": 0.22068,
+     "se": 0.0103344,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0389893,
+     "lo": 0.0296076,
+     "hi": 0.0487091,
+     "se": 0.00505098,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.172277,
+     "lo": 0.151193,
+     "hi": 0.194508,
+     "se": 0.0112351,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0276708,
+     "lo": 0.0183064,
+     "hi": 0.0376399,
+     "se": 0.004993,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.131497,
+     "lo": 0.108446,
+     "hi": 0.153428,
+     "se": 0.0115616,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0169039,
+     "lo": 0.00986559,
+     "hi": 0.0238227,
+     "se": 0.00364876,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.110196,
+     "lo": 0.0869427,
+     "hi": 0.132588,
+     "se": 0.0119267,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0115088,
+     "lo": 0.00513345,
+     "hi": 0.0179829,
+     "se": 0.00342195,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0808439,
+     "lo": 0.0547088,
+     "hi": 0.105015,
+     "se": 0.0133066,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00481874,
+     "lo": -0.00158685,
+     "hi": 0.0112921,
+     "se": 0.00339888,
+     "p": 0.160839,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0355937,
+     "lo": 0.00236235,
+     "hi": 0.0634102,
+     "se": 0.0156189,
+     "p": 0.023976,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00338915,
+     "lo": -0.00957708,
+     "hi": 0.00245766,
+     "se": 0.00313493,
+     "p": 0.291708,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.134608,
+     "lo": 0.104695,
+     "hi": 0.161676,
+     "se": 0.0146219,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0151855,
+     "lo": 0.00447485,
+     "hi": 0.0254399,
+     "se": 0.0054729,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.112972,
+     "lo": 0.0825967,
+     "hi": 0.14147,
+     "se": 0.0152068,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00883093,
+     "lo": -0.00168561,
+     "hi": 0.0188326,
+     "se": 0.00538403,
+     "p": 0.0999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0901382,
+     "lo": 0.0583468,
+     "hi": 0.119194,
+     "se": 0.0157359,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00292146,
+     "lo": -0.00712845,
+     "hi": 0.0125286,
+     "se": 0.00519991,
+     "p": 0.585415,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0762108,
+     "lo": 0.0441983,
+     "hi": 0.105664,
+     "se": 0.0161043,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.000177273,
+     "lo": -0.00999861,
+     "hi": 0.00930675,
+     "se": 0.00504545,
+     "p": 0.967033,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.06011,
+     "lo": 0.0264629,
+     "hi": 0.0906753,
+     "se": 0.016913,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00379129,
+     "lo": -0.0138131,
+     "hi": 0.00549509,
+     "se": 0.00495941,
+     "p": 0.468531,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0372339,
+     "lo": 0.00114571,
+     "hi": 0.0689667,
+     "se": 0.0175305,
+     "p": 0.034965,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00780945,
+     "lo": -0.0169439,
+     "hi": 0.000251897,
+     "se": 0.00452385,
+     "p": 0.0809191,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.0516193,
+     "lo": 0.0077393,
+     "hi": 0.0997563,
+     "se": 0.0236182,
+     "p": 0.030969,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0171707,
+     "lo": -0.0358882,
+     "hi": 0.00203709,
+     "se": 0.00998992,
+     "p": 0.0809191,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.0420576,
+     "lo": -0.0021469,
+     "hi": 0.0900192,
+     "se": 0.0239451,
+     "p": 0.0739261,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0193611,
+     "lo": -0.0380577,
+     "hi": -0.000199561,
+     "se": 0.00989719,
+     "p": 0.045954,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0313657,
+     "lo": -0.0137955,
+     "hi": 0.081134,
+     "se": 0.024254,
+     "p": 0.210789,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0215622,
+     "lo": -0.0400209,
+     "hi": -0.002848,
+     "se": 0.0097859,
+     "p": 0.030969,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0244229,
+     "lo": -0.0227593,
+     "hi": 0.0752452,
+     "se": 0.0246903,
+     "p": 0.302697,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0227075,
+     "lo": -0.041335,
+     "hi": -0.00413508,
+     "se": 0.00972612,
+     "p": 0.018981,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0191289,
+     "lo": -0.0286334,
+     "hi": 0.0691096,
+     "se": 0.0249556,
+     "p": 0.434565,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0237572,
+     "lo": -0.0430939,
+     "hi": -0.00550626,
+     "se": 0.00971624,
+     "p": 0.015984,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.00926611,
+     "lo": -0.0381165,
+     "hi": 0.0574413,
+     "se": 0.0244208,
+     "p": 0.705295,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0253387,
+     "lo": -0.0436775,
+     "hi": -0.0080857,
+     "se": 0.00917405,
+     "p": 0.00899101,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.0427091,
+     "lo": -0.0176089,
+     "hi": 0.105471,
+     "se": 0.0313485,
+     "p": 0.167832,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0252742,
+     "lo": -0.058786,
+     "hi": 0.00614506,
+     "se": 0.0164663,
+     "p": 0.126873,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.039337,
+     "lo": -0.0221839,
+     "hi": 0.102627,
+     "se": 0.0315427,
+     "p": 0.203796,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0261286,
+     "lo": -0.0597164,
+     "hi": 0.00499245,
+     "se": 0.0164046,
+     "p": 0.111888,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0348764,
+     "lo": -0.0268021,
+     "hi": 0.0975297,
+     "se": 0.0317278,
+     "p": 0.266733,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0271897,
+     "lo": -0.0608518,
+     "hi": 0.00389622,
+     "se": 0.0163352,
+     "p": 0.0939061,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0318343,
+     "lo": -0.0299944,
+     "hi": 0.094638,
+     "se": 0.0319402,
+     "p": 0.328671,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0278365,
+     "lo": -0.0611346,
+     "hi": 0.00330894,
+     "se": 0.0163212,
+     "p": 0.0859141,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.02961,
+     "lo": -0.0320584,
+     "hi": 0.0924172,
+     "se": 0.0321932,
+     "p": 0.360639,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0285071,
+     "lo": -0.0624331,
+     "hi": 0.00277522,
+     "se": 0.0164063,
+     "p": 0.0809191,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0289922,
+     "lo": -0.0338688,
+     "hi": 0.0920255,
+     "se": 0.0323918,
+     "p": 0.367632,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0276196,
+     "lo": -0.0600332,
+     "hi": 0.00323953,
+     "se": 0.0159829,
+     "p": 0.0839161,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.284415,
+     "lo": 0.273691,
+     "hi": 0.295307,
+     "se": 0.0055624,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0810258,
+     "lo": 0.074647,
+     "hi": 0.087408,
+     "se": 0.00326617,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.229449,
+     "lo": 0.217546,
+     "hi": 0.241513,
+     "se": 0.00631141,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0475108,
+     "lo": 0.0390643,
+     "hi": 0.0552024,
+     "se": 0.00411546,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.167508,
+     "lo": 0.154103,
+     "hi": 0.180776,
+     "se": 0.00659416,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0060757,
+     "lo": -0.00490796,
+     "hi": 0.0163968,
+     "se": 0.00540016,
+     "p": 0.248751,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.134074,
+     "lo": 0.122857,
+     "hi": 0.145471,
+     "se": 0.00574913,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0201341,
+     "lo": -0.031311,
+     "hi": -0.00849152,
+     "se": 0.00563946,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0814397,
+     "lo": 0.0715839,
+     "hi": 0.0911026,
+     "se": 0.00486862,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0677241,
+     "lo": -0.0818392,
+     "hi": -0.0543246,
+     "se": 0.00698106,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0197695,
+     "lo": 0.0083972,
+     "hi": 0.0309934,
+     "se": 0.00586044,
+     "p": 0.001998,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.113006,
+     "lo": -0.131037,
+     "hi": -0.0950755,
+     "se": 0.0092444,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.277154,
+     "lo": 0.26331,
+     "hi": 0.289975,
+     "se": 0.00666157,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0764957,
+     "lo": 0.0683741,
+     "hi": 0.0837633,
+     "se": 0.00390715,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.229826,
+     "lo": 0.214999,
+     "hi": 0.244282,
+     "se": 0.00726841,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.048733,
+     "lo": 0.0396102,
+     "hi": 0.0573595,
+     "se": 0.00441419,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.17542,
+     "lo": 0.160155,
+     "hi": 0.190563,
+     "se": 0.00754288,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0155348,
+     "lo": 0.00477919,
+     "hi": 0.025458,
+     "se": 0.00522254,
+     "p": 0.00599401,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.145988,
+     "lo": 0.133011,
+     "hi": 0.15974,
+     "se": 0.00670395,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00410576,
+     "lo": -0.0154533,
+     "hi": 0.00599557,
+     "se": 0.00527593,
+     "p": 0.412587,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.101808,
+     "lo": 0.0881175,
+     "hi": 0.115679,
+     "se": 0.00681207,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0366452,
+     "lo": -0.0498663,
+     "hi": -0.0249347,
+     "se": 0.00632117,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0292337,
+     "lo": 0.0182612,
+     "hi": 0.0419687,
+     "se": 0.0060124,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0829323,
+     "lo": -0.0966551,
+     "hi": -0.0692898,
+     "se": 0.0072854,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.200413,
+     "lo": 0.180898,
+     "hi": 0.22068,
+     "se": 0.0103344,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0389893,
+     "lo": 0.0296076,
+     "hi": 0.0487091,
+     "se": 0.00505098,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.174189,
+     "lo": 0.153377,
+     "hi": 0.195964,
+     "se": 0.0109367,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0266797,
+     "lo": 0.0167965,
+     "hi": 0.0372983,
+     "se": 0.00526847,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.145316,
+     "lo": 0.12392,
+     "hi": 0.167406,
+     "se": 0.0111665,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0130773,
+     "lo": 0.00259502,
+     "hi": 0.0238528,
+     "se": 0.00545369,
+     "p": 0.014985,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.129392,
+     "lo": 0.108157,
+     "hi": 0.150579,
+     "se": 0.0109069,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0054772,
+     "lo": -0.00499656,
+     "hi": 0.015958,
+     "se": 0.00537138,
+     "p": 0.2997,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.107664,
+     "lo": 0.0855451,
+     "hi": 0.130971,
+     "se": 0.0114878,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00606088,
+     "lo": -0.0180417,
+     "hi": 0.00539006,
+     "se": 0.00585806,
+     "p": 0.302697,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0576592,
+     "lo": 0.0347144,
+     "hi": 0.0782643,
+     "se": 0.0110026,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0308117,
+     "lo": -0.0428281,
+     "hi": -0.0195764,
+     "se": 0.00581633,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.134608,
+     "lo": 0.104695,
+     "hi": 0.161676,
+     "se": 0.0146219,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0151855,
+     "lo": 0.00447485,
+     "hi": 0.0254399,
+     "se": 0.0054729,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.116426,
+     "lo": 0.0868623,
+     "hi": 0.143836,
+     "se": 0.0148129,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00876654,
+     "lo": -0.00218731,
+     "hi": 0.0193035,
+     "se": 0.00559114,
+     "p": 0.11988,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0983895,
+     "lo": 0.0679675,
+     "hi": 0.125317,
+     "se": 0.0149123,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00241835,
+     "lo": -0.00873934,
+     "hi": 0.0131805,
+     "se": 0.00568158,
+     "p": 0.683317,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0886011,
+     "lo": 0.0587923,
+     "hi": 0.115744,
+     "se": 0.0147894,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00102251,
+     "lo": -0.0120959,
+     "hi": 0.0097925,
+     "se": 0.0056596,
+     "p": 0.864136,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0765713,
+     "lo": 0.046165,
+     "hi": 0.10367,
+     "se": 0.0150259,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00561219,
+     "lo": -0.0169542,
+     "hi": 0.00526514,
+     "se": 0.0057587,
+     "p": 0.334665,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0463567,
+     "lo": 0.0160573,
+     "hi": 0.0734867,
+     "se": 0.0148571,
+     "p": 0.001998,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0169368,
+     "lo": -0.028573,
+     "hi": -0.0065677,
+     "se": 0.00569383,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.0516193,
+     "lo": 0.0077393,
+     "hi": 0.0997563,
+     "se": 0.0236182,
+     "p": 0.030969,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0171707,
+     "lo": -0.0358882,
+     "hi": 0.00203709,
+     "se": 0.00998992,
+     "p": 0.0809191,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.0446407,
+     "lo": 0.00137468,
+     "hi": 0.0920592,
+     "se": 0.0235219,
+     "p": 0.0579421,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0197152,
+     "lo": -0.0384903,
+     "hi": -0.000224708,
+     "se": 0.00997024,
+     "p": 0.044955,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.036508,
+     "lo": -0.00714226,
+     "hi": 0.0838963,
+     "se": 0.0234746,
+     "p": 0.118881,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0226787,
+     "lo": -0.0416413,
+     "hi": -0.00319449,
+     "se": 0.0100086,
+     "p": 0.027972,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0312955,
+     "lo": -0.0124212,
+     "hi": 0.0787456,
+     "se": 0.0235557,
+     "p": 0.198801,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0245595,
+     "lo": -0.0436071,
+     "hi": -0.0051339,
+     "se": 0.0100266,
+     "p": 0.015984,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0268033,
+     "lo": -0.016842,
+     "hi": 0.0751804,
+     "se": 0.0235873,
+     "p": 0.252747,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.02643,
+     "lo": -0.045576,
+     "hi": -0.00681702,
+     "se": 0.0100593,
+     "p": 0.012987,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0157979,
+     "lo": -0.0267692,
+     "hi": 0.0621636,
+     "se": 0.0226831,
+     "p": 0.480519,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0303619,
+     "lo": -0.0486988,
+     "hi": -0.0112561,
+     "se": 0.00987755,
+     "p": 0.004995,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.0427091,
+     "lo": -0.0176089,
+     "hi": 0.105471,
+     "se": 0.0313485,
+     "p": 0.167832,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0252742,
+     "lo": -0.058786,
+     "hi": 0.00614506,
+     "se": 0.0164663,
+     "p": 0.126873,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.0401868,
+     "lo": -0.0204311,
+     "hi": 0.10274,
+     "se": 0.0313137,
+     "p": 0.195804,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0263673,
+     "lo": -0.0599964,
+     "hi": 0.00510122,
+     "se": 0.0164661,
+     "p": 0.107892,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0366766,
+     "lo": -0.0242085,
+     "hi": 0.0989216,
+     "se": 0.0313432,
+     "p": 0.240759,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.027842,
+     "lo": -0.0616835,
+     "hi": 0.00368566,
+     "se": 0.016519,
+     "p": 0.0879121,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0342409,
+     "lo": -0.0272129,
+     "hi": 0.0961177,
+     "se": 0.0314214,
+     "p": 0.273726,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0288015,
+     "lo": -0.0627563,
+     "hi": 0.00238242,
+     "se": 0.0165475,
+     "p": 0.0779221,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0312225,
+     "lo": -0.0298828,
+     "hi": 0.093288,
+     "se": 0.0314897,
+     "p": 0.330669,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0301912,
+     "lo": -0.0645986,
+     "hi": 0.00145762,
+     "se": 0.0166265,
+     "p": 0.0679321,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0288535,
+     "lo": -0.0316347,
+     "hi": 0.0911112,
+     "se": 0.0313656,
+     "p": 0.362637,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0311008,
+     "lo": -0.0649232,
+     "hi": 0.000231901,
+     "se": 0.0165834,
+     "p": 0.0579421,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.36189,
+     "lo": 0.349254,
+     "hi": 0.373443,
+     "se": 0.00621312,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.131228,
+     "lo": 0.122106,
+     "hi": 0.139585,
+     "se": 0.00446225,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.300259,
+     "lo": 0.286425,
+     "hi": 0.313518,
+     "se": 0.00689879,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0900733,
+     "lo": 0.0813492,
+     "hi": 0.0982519,
+     "se": 0.00430782,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.224277,
+     "lo": 0.208345,
+     "hi": 0.240254,
+     "se": 0.00800195,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0502237,
+     "lo": 0.0428614,
+     "hi": 0.0576006,
+     "se": 0.00372559,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.178709,
+     "lo": 0.164842,
+     "hi": 0.1926,
+     "se": 0.00697483,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0318515,
+     "lo": 0.026498,
+     "hi": 0.0370084,
+     "se": 0.0026428,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.101118,
+     "lo": 0.0907632,
+     "hi": 0.112129,
+     "se": 0.00548889,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00993823,
+     "lo": 0.0074169,
+     "hi": 0.0126945,
+     "se": 0.00135915,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0237495,
+     "lo": 0.0079963,
+     "hi": 0.0366699,
+     "se": 0.00744575,
+     "p": 0.003996,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.000558743,
+     "lo": -0.000140843,
+     "hi": 0.00122203,
+     "se": 0.000349482,
+     "p": 0.110889,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.357739,
+     "lo": 0.338672,
+     "hi": 0.374828,
+     "se": 0.00948041,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.127684,
+     "lo": 0.114723,
+     "hi": 0.139274,
+     "se": 0.00648392,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.304329,
+     "lo": 0.284698,
+     "hi": 0.323576,
+     "se": 0.00991558,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0925174,
+     "lo": 0.0807879,
+     "hi": 0.10395,
+     "se": 0.00605457,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.23729,
+     "lo": 0.217786,
+     "hi": 0.256796,
+     "se": 0.0100599,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0561845,
+     "lo": 0.0469032,
+     "hi": 0.0655199,
+     "se": 0.00479425,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.198491,
+     "lo": 0.181198,
+     "hi": 0.216031,
+     "se": 0.00889004,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0391084,
+     "lo": 0.0323982,
+     "hi": 0.0458574,
+     "se": 0.00342026,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.134935,
+     "lo": 0.119032,
+     "hi": 0.150922,
+     "se": 0.00812452,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0178288,
+     "lo": 0.0134669,
+     "hi": 0.022317,
+     "se": 0.00233344,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0232696,
+     "lo": 0.00588928,
+     "hi": 0.0416629,
+     "se": 0.00951005,
+     "p": 0.013986,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 2.36428e-05,
+     "lo": -0.0014691,
+     "hi": 0.00171163,
+     "se": 0.000829147,
+     "p": 0.98002,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.270005,
+     "lo": 0.245026,
+     "hi": 0.295244,
+     "se": 0.0131737,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0725074,
+     "lo": 0.0599663,
+     "hi": 0.0858931,
+     "se": 0.0067163,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.24064,
+     "lo": 0.213364,
+     "hi": 0.268458,
+     "se": 0.0142973,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.057559,
+     "lo": 0.0452814,
+     "hi": 0.071339,
+     "se": 0.00654362,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.200779,
+     "lo": 0.172659,
+     "hi": 0.228033,
+     "se": 0.0142957,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0402562,
+     "lo": 0.02947,
+     "hi": 0.051262,
+     "se": 0.00560292,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.174998,
+     "lo": 0.145249,
+     "hi": 0.202904,
+     "se": 0.0145619,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.03056,
+     "lo": 0.0199085,
+     "hi": 0.04131,
+     "se": 0.00538085,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.119784,
+     "lo": 0.0931254,
+     "hi": 0.148664,
+     "se": 0.0144295,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0126951,
+     "lo": 0.0044585,
+     "hi": 0.0218193,
+     "se": 0.00461693,
+     "p": 0.00999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0277906,
+     "lo": 0.000552128,
+     "hi": 0.0564998,
+     "se": 0.0142401,
+     "p": 0.0529471,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00307659,
+     "lo": -0.00783244,
+     "hi": 0.00222674,
+     "se": 0.00253621,
+     "p": 0.212787,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.152513,
+     "lo": 0.113994,
+     "hi": 0.192572,
+     "se": 0.0205058,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0220906,
+     "lo": 0.00896814,
+     "hi": 0.0374449,
+     "se": 0.00739027,
+     "p": 0.003996,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.11803,
+     "lo": 0.0747301,
+     "hi": 0.160293,
+     "se": 0.0219237,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.011754,
+     "lo": -0.000785582,
+     "hi": 0.0251479,
+     "se": 0.00669073,
+     "p": 0.0759241,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.101833,
+     "lo": 0.0613453,
+     "hi": 0.140918,
+     "se": 0.0203991,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00782339,
+     "lo": -0.00288919,
+     "hi": 0.0194135,
+     "se": 0.00582554,
+     "p": 0.173826,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0891662,
+     "lo": 0.0507888,
+     "hi": 0.124832,
+     "se": 0.0189996,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00528391,
+     "lo": -0.00430935,
+     "hi": 0.0151773,
+     "se": 0.00509697,
+     "p": 0.301698,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0608409,
+     "lo": 0.0225584,
+     "hi": 0.0954862,
+     "se": 0.0181907,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00118269,
+     "lo": -0.0102378,
+     "hi": 0.00785944,
+     "se": 0.00465328,
+     "p": 0.807193,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0211734,
+     "lo": -0.0254177,
+     "hi": 0.0673138,
+     "se": 0.0233199,
+     "p": 0.361638,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.00297958,
+     "lo": -0.0100415,
+     "hi": 0.003939,
+     "se": 0.00358363,
+     "p": 0.38961,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.036959,
+     "lo": -0.0153718,
+     "hi": 0.0893345,
+     "se": 0.0259764,
+     "p": 0.155844,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0116817,
+     "lo": -0.030569,
+     "hi": 0.00614625,
+     "se": 0.0093533,
+     "p": 0.20979,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.0316671,
+     "lo": -0.02403,
+     "hi": 0.0827677,
+     "se": 0.027952,
+     "p": 0.274725,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0145082,
+     "lo": -0.0347336,
+     "hi": 0.00526459,
+     "se": 0.0102511,
+     "p": 0.160839,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.00547606,
+     "lo": -0.041015,
+     "hi": 0.051507,
+     "se": 0.0239371,
+     "p": 0.796204,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0121576,
+     "lo": -0.0275087,
+     "hi": 0.00195744,
+     "se": 0.00748126,
+     "p": 0.106893,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.00305086,
+     "lo": -0.0538261,
+     "hi": 0.0531129,
+     "se": 0.0276137,
+     "p": 0.908092,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0115237,
+     "lo": -0.0281128,
+     "hi": 0.00322961,
+     "se": 0.00772438,
+     "p": 0.142857,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0182604,
+     "lo": -0.043542,
+     "hi": 0.0821687,
+     "se": 0.03228,
+     "p": 0.576424,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0090712,
+     "lo": -0.0254195,
+     "hi": 0.00706417,
+     "se": 0.00817356,
+     "p": 0.263736,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.00404078,
+     "lo": -0.0609556,
+     "hi": 0.0648885,
+     "se": 0.0323655,
+     "p": 0.89011,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0105816,
+     "lo": -0.0271782,
+     "hi": 0.00531828,
+     "se": 0.00818991,
+     "p": 0.188811,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": -0.0164243,
+     "lo": -0.0793832,
+     "hi": 0.0419366,
+     "se": 0.0314928,
+     "p": 0.603397,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0157813,
+     "lo": -0.0421411,
+     "hi": 0.0101849,
+     "se": 0.0135484,
+     "p": 0.254745,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": -0.016813,
+     "lo": -0.0761276,
+     "hi": 0.0367442,
+     "se": 0.0291566,
+     "p": 0.578422,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0142418,
+     "lo": -0.0385546,
+     "hi": 0.00963606,
+     "se": 0.0127022,
+     "p": 0.277722,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": -0.024054,
+     "lo": -0.0780375,
+     "hi": 0.027816,
+     "se": 0.0269699,
+     "p": 0.372627,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0120634,
+     "lo": -0.0346481,
+     "hi": 0.0118605,
+     "se": 0.0120796,
+     "p": 0.324675,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": -0.0148865,
+     "lo": -0.0754211,
+     "hi": 0.0428579,
+     "se": 0.0305122,
+     "p": 0.615385,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0156113,
+     "lo": -0.0420894,
+     "hi": 0.0101397,
+     "se": 0.0135262,
+     "p": 0.258741,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": -0.0130017,
+     "lo": -0.0665076,
+     "hi": 0.0376236,
+     "se": 0.0258981,
+     "p": 0.622378,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0106195,
+     "lo": -0.0333171,
+     "hi": 0.0137517,
+     "se": 0.0120888,
+     "p": 0.36963,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": -0.0216353,
+     "lo": -0.0749205,
+     "hi": 0.0325077,
+     "se": 0.0278435,
+     "p": 0.437562,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0107557,
+     "lo": -0.0326279,
+     "hi": 0.0127976,
+     "se": 0.0118183,
+     "p": 0.356643,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.36189,
+     "lo": 0.349254,
+     "hi": 0.373443,
+     "se": 0.00621312,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.131228,
+     "lo": 0.122106,
+     "hi": 0.139585,
+     "se": 0.00446225,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.298732,
+     "lo": 0.28662,
+     "hi": 0.310834,
+     "se": 0.00615095,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0839673,
+     "lo": 0.0745898,
+     "hi": 0.0928305,
+     "se": 0.00468104,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.221939,
+     "lo": 0.208201,
+     "hi": 0.234265,
+     "se": 0.00649426,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0211191,
+     "lo": 0.0093493,
+     "hi": 0.0319526,
+     "se": 0.00576584,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.174334,
+     "lo": 0.161912,
+     "hi": 0.18637,
+     "se": 0.00592947,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0235249,
+     "lo": -0.0370046,
+     "hi": -0.011759,
+     "se": 0.00632343,
+     "p": 0.001998,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.104236,
+     "lo": 0.0924704,
+     "hi": 0.115109,
+     "se": 0.00568908,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0997623,
+     "lo": -0.116243,
+     "hi": -0.0846215,
+     "se": 0.00803194,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0289406,
+     "lo": 0.0164306,
+     "hi": 0.0412581,
+     "se": 0.00654863,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.168026,
+     "lo": -0.184474,
+     "hi": -0.15461,
+     "se": 0.00750162,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.357739,
+     "lo": 0.338672,
+     "hi": 0.374828,
+     "se": 0.00948041,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.127684,
+     "lo": 0.114723,
+     "hi": 0.139274,
+     "se": 0.00648392,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.307741,
+     "lo": 0.288787,
+     "hi": 0.325528,
+     "se": 0.0094361,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0931674,
+     "lo": 0.0800533,
+     "hi": 0.105195,
+     "se": 0.0065575,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.241543,
+     "lo": 0.222941,
+     "hi": 0.259754,
+     "se": 0.00948832,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0457621,
+     "lo": 0.0317852,
+     "hi": 0.0590866,
+     "se": 0.00700562,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.198981,
+     "lo": 0.181483,
+     "hi": 0.216333,
+     "se": 0.0089432,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0130409,
+     "lo": -0.00195813,
+     "hi": 0.0267301,
+     "se": 0.007173,
+     "p": 0.0799201,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.135593,
+     "lo": 0.118669,
+     "hi": 0.152558,
+     "se": 0.00857309,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0402892,
+     "lo": -0.0564106,
+     "hi": -0.0255465,
+     "se": 0.00786986,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0470359,
+     "lo": 0.032074,
+     "hi": 0.0620996,
+     "se": 0.00766009,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.107364,
+     "lo": -0.119607,
+     "hi": -0.0952022,
+     "se": 0.00627007,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.270005,
+     "lo": 0.245026,
+     "hi": 0.295244,
+     "se": 0.0131737,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0725074,
+     "lo": 0.0599663,
+     "hi": 0.0858931,
+     "se": 0.0067163,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.245342,
+     "lo": 0.219415,
+     "hi": 0.270711,
+     "se": 0.0133833,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0602082,
+     "lo": 0.0471979,
+     "hi": 0.0733067,
+     "se": 0.00672901,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.212462,
+     "lo": 0.186747,
+     "hi": 0.237693,
+     "se": 0.0132109,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0438123,
+     "lo": 0.0312993,
+     "hi": 0.056717,
+     "se": 0.00658693,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.188888,
+     "lo": 0.163266,
+     "hi": 0.213895,
+     "se": 0.0130589,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0319617,
+     "lo": 0.0194949,
+     "hi": 0.0446771,
+     "se": 0.0064876,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.153481,
+     "lo": 0.127811,
+     "hi": 0.17986,
+     "se": 0.0133955,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0132081,
+     "lo": 0.000629604,
+     "hi": 0.0265788,
+     "se": 0.00677316,
+     "p": 0.0519481,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0814446,
+     "lo": 0.0592719,
+     "hi": 0.106356,
+     "se": 0.0118159,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0242175,
+     "lo": -0.0356797,
+     "hi": -0.011432,
+     "se": 0.00611863,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.152513,
+     "lo": 0.113994,
+     "hi": 0.192572,
+     "se": 0.0205058,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0220906,
+     "lo": 0.00896814,
+     "hi": 0.0374449,
+     "se": 0.00739027,
+     "p": 0.003996,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.140836,
+     "lo": 0.103332,
+     "hi": 0.180223,
+     "se": 0.0202146,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0177968,
+     "lo": 0.00474843,
+     "hi": 0.0327042,
+     "se": 0.00721365,
+     "p": 0.012987,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.125006,
+     "lo": 0.0886475,
+     "hi": 0.163283,
+     "se": 0.0195331,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.0119781,
+     "lo": -0.00076275,
+     "hi": 0.0256395,
+     "se": 0.00692892,
+     "p": 0.0849151,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.114421,
+     "lo": 0.0792097,
+     "hi": 0.15144,
+     "se": 0.0190074,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00807726,
+     "lo": -0.00442978,
+     "hi": 0.0218547,
+     "se": 0.00674902,
+     "p": 0.23976,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0963276,
+     "lo": 0.0623928,
+     "hi": 0.13313,
+     "se": 0.018812,
+     "p": 0.000999001,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": 0.00117922,
+     "lo": -0.0113987,
+     "hi": 0.0150826,
+     "se": 0.00682161,
+     "p": 0.853147,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.0603337,
+     "lo": 0.0281108,
+     "hi": 0.0967648,
+     "se": 0.0177304,
+     "p": 0.001998,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0126284,
+     "lo": -0.0257357,
+     "hi": 0.000365594,
+     "se": 0.0067576,
+     "p": 0.0599401,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": 0.036959,
+     "lo": -0.0153718,
+     "hi": 0.0893345,
+     "se": 0.0259764,
+     "p": 0.155844,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0116817,
+     "lo": -0.030569,
+     "hi": 0.00614625,
+     "se": 0.0093533,
+     "p": 0.20979,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": 0.0343232,
+     "lo": -0.0174475,
+     "hi": 0.086026,
+     "se": 0.0258283,
+     "p": 0.178821,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0124749,
+     "lo": -0.0311557,
+     "hi": 0.00525711,
+     "se": 0.00935914,
+     "p": 0.180819,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": 0.0302068,
+     "lo": -0.0213874,
+     "hi": 0.0818859,
+     "se": 0.0257686,
+     "p": 0.238761,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0137083,
+     "lo": -0.0325245,
+     "hi": 0.00451783,
+     "se": 0.00943976,
+     "p": 0.142857,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": 0.0275179,
+     "lo": -0.0238056,
+     "hi": 0.0781244,
+     "se": 0.0254489,
+     "p": 0.286713,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0145064,
+     "lo": -0.0332967,
+     "hi": 0.00377089,
+     "se": 0.00943099,
+     "p": 0.122877,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": 0.0227059,
+     "lo": -0.0270245,
+     "hi": 0.0715172,
+     "se": 0.025283,
+     "p": 0.398601,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0160623,
+     "lo": -0.0348157,
+     "hi": 0.00290524,
+     "se": 0.00950475,
+     "p": 0.0939061,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": 0.013008,
+     "lo": -0.0354721,
+     "hi": 0.0604862,
+     "se": 0.0243934,
+     "p": 0.602398,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0188828,
+     "lo": -0.0378124,
+     "hi": -0.000165347,
+     "se": 0.00954771,
+     "p": 0.0509491,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "ic": {
+     "estimate": -0.0164243,
+     "lo": -0.0793832,
+     "hi": 0.0419366,
+     "se": 0.0314928,
+     "p": 0.603397,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0157813,
+     "lo": -0.0421411,
+     "hi": 0.0101849,
+     "se": 0.0135484,
+     "p": 0.254745,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0001,
+    "ic": {
+     "estimate": -0.0159696,
+     "lo": -0.0780487,
+     "hi": 0.0424309,
+     "se": 0.0313303,
+     "p": 0.605395,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0158566,
+     "lo": -0.0421298,
+     "hi": 0.0101373,
+     "se": 0.0135118,
+     "p": 0.250749,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.001,
+    "ic": {
+     "estimate": -0.0165882,
+     "lo": -0.0788231,
+     "hi": 0.0420136,
+     "se": 0.0314455,
+     "p": 0.592408,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0160545,
+     "lo": -0.0424902,
+     "hi": 0.0100312,
+     "se": 0.0135362,
+     "p": 0.245754,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.01,
+    "ic": {
+     "estimate": -0.016965,
+     "lo": -0.0788753,
+     "hi": 0.0412492,
+     "se": 0.0313812,
+     "p": 0.584416,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0161007,
+     "lo": -0.0425155,
+     "hi": 0.00987877,
+     "se": 0.0135505,
+     "p": 0.245754,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "ic": {
+     "estimate": -0.0165382,
+     "lo": -0.0787969,
+     "hi": 0.0417577,
+     "se": 0.0312704,
+     "p": 0.589411,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0161777,
+     "lo": -0.0424784,
+     "hi": 0.00992943,
+     "se": 0.0135531,
+     "p": 0.242757,
+     "blocks": 47
+    }
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "ic": {
+     "estimate": -0.0169939,
+     "lo": -0.0800089,
+     "hi": 0.040909,
+     "se": 0.0313338,
+     "p": 0.58042,
+     "blocks": 47
+    },
+    "r2": {
+     "estimate": -0.0162438,
+     "lo": -0.0423551,
+     "hi": 0.00928288,
+     "se": 0.01346,
+     "p": 0.236763,
+     "blocks": 47
+    }
+   }
+  ],
+  "decay": [
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 0.5,
+    "ic_at_zero": 0.275906,
+    "ic_at_100ms": 0.0891426,
+    "ic_at_1s": 0.0235404,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 1.0,
+    "ic_at_zero": 0.273551,
+    "ic_at_100ms": 0.111045,
+    "ic_at_1s": 0.0345601,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 5.0,
+    "ic_at_zero": 0.203871,
+    "ic_at_100ms": 0.112649,
+    "ic_at_1s": 0.0584822,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 10.0,
+    "ic_at_zero": 0.142769,
+    "ic_at_100ms": 0.0800765,
+    "ic_at_1s": 0.0442756,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 30.0,
+    "ic_at_zero": 0.0423486,
+    "ic_at_100ms": 0.017299,
+    "ic_at_1s": 0.0054735,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "latency-conditioned net",
+    "horizon_s": 60.0,
+    "ic_at_zero": 0.0456432,
+    "ic_at_100ms": 0.0330094,
+    "ic_at_1s": 0.0287134,
+    "first_grid_latency_below_half_s": null
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 0.5,
+    "ic_at_zero": 0.284415,
+    "ic_at_100ms": 0.082567,
+    "ic_at_1s": 0.0131263,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 1.0,
+    "ic_at_zero": 0.277154,
+    "ic_at_100ms": 0.0952349,
+    "ic_at_1s": 0.0172223,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 5.0,
+    "ic_at_zero": 0.200413,
+    "ic_at_100ms": 0.0808439,
+    "ic_at_1s": 0.0355937,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 10.0,
+    "ic_at_zero": 0.134608,
+    "ic_at_100ms": 0.06011,
+    "ic_at_1s": 0.0372339,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 30.0,
+    "ic_at_zero": 0.0516193,
+    "ic_at_100ms": 0.0191289,
+    "ic_at_1s": 0.00926611,
+    "first_grid_latency_below_half_s": 0.01
+   },
+   {
+    "model": "ridge, refit per latency",
+    "horizon_s": 60.0,
+    "ic_at_zero": 0.0427091,
+    "ic_at_100ms": 0.02961,
+    "ic_at_1s": 0.0289922,
+    "first_grid_latency_below_half_s": null
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 0.5,
+    "ic_at_zero": 0.284415,
+    "ic_at_100ms": 0.0814397,
+    "ic_at_1s": 0.0197695,
+    "first_grid_latency_below_half_s": 0.01
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 1.0,
+    "ic_at_zero": 0.277154,
+    "ic_at_100ms": 0.101808,
+    "ic_at_1s": 0.0292337,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 5.0,
+    "ic_at_zero": 0.200413,
+    "ic_at_100ms": 0.107664,
+    "ic_at_1s": 0.0576592,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 10.0,
+    "ic_at_zero": 0.134608,
+    "ic_at_100ms": 0.0765713,
+    "ic_at_1s": 0.0463567,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 30.0,
+    "ic_at_zero": 0.0516193,
+    "ic_at_100ms": 0.0268033,
+    "ic_at_1s": 0.0157979,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "ridge, trained at zero latency",
+    "horizon_s": 60.0,
+    "ic_at_zero": 0.0427091,
+    "ic_at_100ms": 0.0312225,
+    "ic_at_1s": 0.0288535,
+    "first_grid_latency_below_half_s": null
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "ic_at_zero": 0.36189,
+    "ic_at_100ms": 0.101118,
+    "ic_at_1s": 0.0237495,
+    "first_grid_latency_below_half_s": 0.01
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "ic_at_zero": 0.357739,
+    "ic_at_100ms": 0.134935,
+    "ic_at_1s": 0.0232696,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "ic_at_zero": 0.270005,
+    "ic_at_100ms": 0.119784,
+    "ic_at_1s": 0.0277906,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "ic_at_zero": 0.152513,
+    "ic_at_100ms": 0.0608409,
+    "ic_at_1s": 0.0211734,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "ic_at_zero": 0.036959,
+    "ic_at_100ms": 0.0182604,
+    "ic_at_1s": 0.00404078,
+    "first_grid_latency_below_half_s": 0.001
+   },
+   {
+    "model": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "ic_at_zero": -0.0164243,
+    "ic_at_100ms": -0.0130017,
+    "ic_at_1s": -0.0216353,
+    "first_grid_latency_below_half_s": 0.0
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "ic_at_zero": 0.36189,
+    "ic_at_100ms": 0.104236,
+    "ic_at_1s": 0.0289406,
+    "first_grid_latency_below_half_s": 0.01
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "ic_at_zero": 0.357739,
+    "ic_at_100ms": 0.135593,
+    "ic_at_1s": 0.0470359,
+    "first_grid_latency_below_half_s": 0.1
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "ic_at_zero": 0.270005,
+    "ic_at_100ms": 0.153481,
+    "ic_at_1s": 0.0814446,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "ic_at_zero": 0.152513,
+    "ic_at_100ms": 0.0963276,
+    "ic_at_1s": 0.0603337,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "ic_at_zero": 0.036959,
+    "ic_at_100ms": 0.0227059,
+    "ic_at_1s": 0.013008,
+    "first_grid_latency_below_half_s": 1.0
+   },
+   {
+    "model": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "ic_at_zero": -0.0164243,
+    "ic_at_100ms": -0.0165382,
+    "ic_at_1s": -0.0169939,
+    "first_grid_latency_below_half_s": 0.0
+   }
+  ],
+  "calibration": [
+   {
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "coverage": {
+     "0.5": 0.685693,
+     "0.8": 0.858086,
+     "0.9": 0.913183,
+     "0.95": 0.942214
+    },
+    "coverage_const": {
+     "0.5": 0.689555,
+     "0.8": 0.849242,
+     "0.9": 0.915683,
+     "0.95": 0.939714
+    },
+    "crps": 0.364747,
+    "crps_const": 0.365506,
+    "nll": 1.05749,
+    "nll_const": 1.08902,
+    "z_rms": 0.963254,
+    "sd_error_rank_corr": 0.116761,
+    "reliability": [
+     {
+      "sd": 0.582466,
+      "rmse": 0.557981
+     },
+     {
+      "sd": 0.658214,
+      "rmse": 0.652541
+     },
+     {
+      "sd": 0.710175,
+      "rmse": 0.678235
+     },
+     {
+      "sd": 0.776711,
+      "rmse": 0.748386
+     },
+     {
+      "sd": 0.938767,
+      "rmse": 0.909625
+     }
+    ],
+    "epistemic_share": 0.0043639
+   },
+   {
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "coverage": {
+     "0.5": 0.73848,
+     "0.8": 0.871119,
+     "0.9": 0.913286,
+     "0.95": 0.940145
+    },
+    "coverage_const": {
+     "0.5": 0.732981,
+     "0.8": 0.86293,
+     "0.9": 0.907753,
+     "0.95": 0.939421
+    },
+    "crps": 0.304354,
+    "crps_const": 0.303889,
+    "nll": 0.906138,
+    "nll_const": 0.935508,
+    "z_rms": 0.954178,
+    "sd_error_rank_corr": 0.151894,
+    "reliability": [
+     {
+      "sd": 0.503241,
+      "rmse": 0.478322
+     },
+     {
+      "sd": 0.569637,
+      "rmse": 0.551391
+     },
+     {
+      "sd": 0.615903,
+      "rmse": 0.587241
+     },
+     {
+      "sd": 0.67376,
+      "rmse": 0.6396
+     },
+     {
+      "sd": 0.817832,
+      "rmse": 0.783966
+     }
+    ],
+    "epistemic_share": 0.00424135
+   },
+   {
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "coverage": {
+     "0.5": 0.760856,
+     "0.8": 0.875532,
+     "0.9": 0.914821,
+     "0.95": 0.940438
+    },
+    "coverage_const": {
+     "0.5": 0.754426,
+     "0.8": 0.868481,
+     "0.9": 0.907735,
+     "0.95": 0.938697
+    },
+    "crps": 0.302603,
+    "crps_const": 0.300952,
+    "nll": 0.91618,
+    "nll_const": 0.938778,
+    "z_rms": 0.95065,
+    "sd_error_rank_corr": 0.158701,
+    "reliability": [
+     {
+      "sd": 0.508696,
+      "rmse": 0.481365
+     },
+     {
+      "sd": 0.577955,
+      "rmse": 0.578606
+     },
+     {
+      "sd": 0.625935,
+      "rmse": 0.598129
+     },
+     {
+      "sd": 0.684853,
+      "rmse": 0.62948
+     },
+     {
+      "sd": 0.825062,
+      "rmse": 0.770287
+     }
+    ],
+    "epistemic_share": 0.00441961
+   },
+   {
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "coverage": {
+     "0.5": 0.6593,
+     "0.8": 0.855828,
+     "0.9": 0.916131,
+     "0.95": 0.945162
+    },
+    "coverage_const": {
+     "0.5": 0.661437,
+     "0.8": 0.854156,
+     "0.9": 0.913545,
+     "0.95": 0.939576
+    },
+    "crps": 0.359311,
+    "crps_const": 0.359825,
+    "nll": 1.02841,
+    "nll_const": 1.05704,
+    "z_rms": 0.957872,
+    "sd_error_rank_corr": 0.1003,
+    "reliability": [
+     {
+      "sd": 0.572301,
+      "rmse": 0.560539
+     },
+     {
+      "sd": 0.643513,
+      "rmse": 0.636201
+     },
+     {
+      "sd": 0.693396,
+      "rmse": 0.657814
+     },
+     {
+      "sd": 0.756843,
+      "rmse": 0.710848
+     },
+     {
+      "sd": 0.910523,
+      "rmse": 0.876098
+     }
+    ],
+    "epistemic_share": 0.00443096
+   },
+   {
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "coverage": {
+     "0.5": 0.687969,
+     "0.8": 0.857379,
+     "0.9": 0.913735,
+     "0.95": 0.944265
+    },
+    "coverage_const": {
+     "0.5": 0.689089,
+     "0.8": 0.853035,
+     "0.9": 0.910459,
+     "0.95": 0.941007
+    },
+    "crps": 0.329567,
+    "crps_const": 0.329227,
+    "nll": 0.959348,
+    "nll_const": 0.982748,
+    "z_rms": 0.957703,
+    "sd_error_rank_corr": 0.117158,
+    "reliability": [
+     {
+      "sd": 0.534091,
+      "rmse": 0.508949
+     },
+     {
+      "sd": 0.600172,
+      "rmse": 0.591412
+     },
+     {
+      "sd": 0.647022,
+      "rmse": 0.62251
+     },
+     {
+      "sd": 0.705528,
+      "rmse": 0.681132
+     },
+     {
+      "sd": 0.852213,
+      "rmse": 0.79342
+     }
+    ],
+    "epistemic_share": 0.00415855
+   },
+   {
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "coverage": {
+     "0.5": 0.700881,
+     "0.8": 0.859189,
+     "0.9": 0.912959,
+     "0.95": 0.941748
+    },
+    "coverage_const": {
+     "0.5": 0.70195,
+     "0.8": 0.855948,
+     "0.9": 0.91008,
+     "0.95": 0.93999
+    },
+    "crps": 0.330864,
+    "crps_const": 0.330403,
+    "nll": 0.973572,
+    "nll_const": 0.994256,
+    "z_rms": 0.964094,
+    "sd_error_rank_corr": 0.107191,
+    "reliability": [
+     {
+      "sd": 0.538415,
+      "rmse": 0.521605
+     },
+     {
+      "sd": 0.606675,
+      "rmse": 0.627807
+     },
+     {
+      "sd": 0.654976,
+      "rmse": 0.630979
+     },
+     {
+      "sd": 0.712569,
+      "rmse": 0.656486
+     },
+     {
+      "sd": 0.851403,
+      "rmse": 0.801938
+     }
+    ],
+    "epistemic_share": 0.00442658
+   },
+   {
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "coverage": {
+     "0.5": 0.604893,
+     "0.8": 0.846122,
+     "0.9": 0.92382,
+     "0.95": 0.957022
+    },
+    "coverage_const": {
+     "0.5": 0.575965,
+     "0.8": 0.820229,
+     "0.9": 0.902477,
+     "0.95": 0.9458
+    },
+    "crps": 0.347186,
+    "crps_const": 0.345254,
+    "nll": 0.965349,
+    "nll_const": 0.966212,
+    "z_rms": 0.925238,
+    "sd_error_rank_corr": 0.0718692,
+    "reliability": [
+     {
+      "sd": 0.55402,
+      "rmse": 0.569919
+     },
+     {
+      "sd": 0.615345,
+      "rmse": 0.603842
+     },
+     {
+      "sd": 0.66272,
+      "rmse": 0.622749
+     },
+     {
+      "sd": 0.729225,
+      "rmse": 0.61671
+     },
+     {
+      "sd": 0.90913,
+      "rmse": 0.751136
+     }
+    ],
+    "epistemic_share": 0.00620049
+   },
+   {
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "coverage": {
+     "0.5": 0.608289,
+     "0.8": 0.844984,
+     "0.9": 0.921837,
+     "0.95": 0.957178
+    },
+    "coverage_const": {
+     "0.5": 0.577344,
+     "0.8": 0.819211,
+     "0.9": 0.899495,
+     "0.95": 0.945231
+    },
+    "crps": 0.34431,
+    "crps_const": 0.34213,
+    "nll": 0.959893,
+    "nll_const": 0.956949,
+    "z_rms": 0.927309,
+    "sd_error_rank_corr": 0.0714036,
+    "reliability": [
+     {
+      "sd": 0.549581,
+      "rmse": 0.565699
+     },
+     {
+      "sd": 0.610952,
+      "rmse": 0.604032
+     },
+     {
+      "sd": 0.658051,
+      "rmse": 0.626469
+     },
+     {
+      "sd": 0.722977,
+      "rmse": 0.611748
+     },
+     {
+      "sd": 0.904087,
+      "rmse": 0.730143
+     }
+    ],
+    "epistemic_share": 0.00572768
+   },
+   {
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "coverage": {
+     "0.5": 0.608409,
+     "0.8": 0.846329,
+     "0.9": 0.920665,
+     "0.95": 0.956057
+    },
+    "coverage_const": {
+     "0.5": 0.58043,
+     "0.8": 0.81928,
+     "0.9": 0.897305,
+     "0.95": 0.945196
+    },
+    "crps": 0.345174,
+    "crps_const": 0.342981,
+    "nll": 0.963923,
+    "nll_const": 0.959455,
+    "z_rms": 0.929189,
+    "sd_error_rank_corr": 0.0752393,
+    "reliability": [
+     {
+      "sd": 0.549995,
+      "rmse": 0.567592
+     },
+     {
+      "sd": 0.611628,
+      "rmse": 0.608938
+     },
+     {
+      "sd": 0.659265,
+      "rmse": 0.628178
+     },
+     {
+      "sd": 0.725028,
+      "rmse": 0.61967
+     },
+     {
+      "sd": 0.908644,
+      "rmse": 0.723247
+     }
+    ],
+    "epistemic_share": 0.00584519
+   },
+   {
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "coverage": {
+     "0.5": 0.603013,
+     "0.8": 0.86031,
+     "0.9": 0.931905,
+     "0.95": 0.962763
+    },
+    "coverage_const": {
+     "0.5": 0.550934,
+     "0.8": 0.81504,
+     "0.9": 0.907425,
+     "0.95": 0.947075
+    },
+    "crps": 0.334577,
+    "crps_const": 0.329753,
+    "nll": 0.928191,
+    "nll_const": 0.904899,
+    "z_rms": 0.8909,
+    "sd_error_rank_corr": 0.0542855,
+    "reliability": [
+     {
+      "sd": 0.540072,
+      "rmse": 0.544924
+     },
+     {
+      "sd": 0.598288,
+      "rmse": 0.587154
+     },
+     {
+      "sd": 0.645866,
+      "rmse": 0.58662
+     },
+     {
+      "sd": 0.729252,
+      "rmse": 0.590149
+     },
+     {
+      "sd": 0.958476,
+      "rmse": 0.674072
+     }
+    ],
+    "epistemic_share": 0.00810616
+   },
+   {
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "coverage": {
+     "0.5": 0.603634,
+     "0.8": 0.8585,
+     "0.9": 0.931905,
+     "0.95": 0.963125
+    },
+    "coverage_const": {
+     "0.5": 0.55264,
+     "0.8": 0.81354,
+     "0.9": 0.906391,
+     "0.95": 0.947696
+    },
+    "crps": 0.335302,
+    "crps_const": 0.33057,
+    "nll": 0.932081,
+    "nll_const": 0.90836,
+    "z_rms": 0.894495,
+    "sd_error_rank_corr": 0.0572274,
+    "reliability": [
+     {
+      "sd": 0.541558,
+      "rmse": 0.549162
+     },
+     {
+      "sd": 0.600533,
+      "rmse": 0.587741
+     },
+     {
+      "sd": 0.647614,
+      "rmse": 0.594942
+     },
+     {
+      "sd": 0.727312,
+      "rmse": 0.593225
+     },
+     {
+      "sd": 0.955799,
+      "rmse": 0.669326
+     }
+    ],
+    "epistemic_share": 0.00773103
+   },
+   {
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "coverage": {
+     "0.5": 0.601272,
+     "0.8": 0.855345,
+     "0.9": 0.931077,
+     "0.95": 0.963039
+    },
+    "coverage_const": {
+     "0.5": 0.551502,
+     "0.8": 0.812885,
+     "0.9": 0.90727,
+     "0.95": 0.947437
+    },
+    "crps": 0.334773,
+    "crps_const": 0.329869,
+    "nll": 0.930437,
+    "nll_const": 0.905203,
+    "z_rms": 0.897385,
+    "sd_error_rank_corr": 0.0559173,
+    "reliability": [
+     {
+      "sd": 0.538073,
+      "rmse": 0.55311
+     },
+     {
+      "sd": 0.59664,
+      "rmse": 0.590235
+     },
+     {
+      "sd": 0.643958,
+      "rmse": 0.588542
+     },
+     {
+      "sd": 0.725198,
+      "rmse": 0.589928
+     },
+     {
+      "sd": 0.956356,
+      "rmse": 0.663964
+     }
+    ],
+    "epistemic_share": 0.00780579
+   },
+   {
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "coverage": {
+     "0.5": 0.613409,
+     "0.8": 0.876515,
+     "0.9": 0.942628,
+     "0.95": 0.970969
+    },
+    "coverage_const": {
+     "0.5": 0.51942,
+     "0.8": 0.808696,
+     "0.9": 0.901029,
+     "0.95": 0.945713
+    },
+    "crps": 0.331921,
+    "crps_const": 0.321975,
+    "nll": 0.927178,
+    "nll_const": 0.866524,
+    "z_rms": 0.843368,
+    "sd_error_rank_corr": 0.0549669,
+    "reliability": [
+     {
+      "sd": 0.530226,
+      "rmse": 0.54366
+     },
+     {
+      "sd": 0.590278,
+      "rmse": 0.577216
+     },
+     {
+      "sd": 0.652794,
+      "rmse": 0.533412
+     },
+     {
+      "sd": 0.787023,
+      "rmse": 0.56785
+     },
+     {
+      "sd": 1.11348,
+      "rmse": 0.648543
+     }
+    ],
+    "epistemic_share": 0.0116135
+   },
+   {
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "coverage": {
+     "0.5": 0.611702,
+     "0.8": 0.876325,
+     "0.9": 0.942731,
+     "0.95": 0.971348
+    },
+    "coverage_const": {
+     "0.5": 0.518231,
+     "0.8": 0.809144,
+     "0.9": 0.901271,
+     "0.95": 0.946075
+    },
+    "crps": 0.332799,
+    "crps_const": 0.322712,
+    "nll": 0.930395,
+    "nll_const": 0.868897,
+    "z_rms": 0.844422,
+    "sd_error_rank_corr": 0.051673,
+    "reliability": [
+     {
+      "sd": 0.530448,
+      "rmse": 0.547362
+     },
+     {
+      "sd": 0.59232,
+      "rmse": 0.57862
+     },
+     {
+      "sd": 0.655941,
+      "rmse": 0.536557
+     },
+     {
+      "sd": 0.787507,
+      "rmse": 0.566056
+     },
+     {
+      "sd": 1.11698,
+      "rmse": 0.649225
+     }
+    ],
+    "epistemic_share": 0.011987
+   },
+   {
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "coverage": {
+     "0.5": 0.608496,
+     "0.8": 0.874722,
+     "0.9": 0.943007,
+     "0.95": 0.971969
+    },
+    "coverage_const": {
+     "0.5": 0.517955,
+     "0.8": 0.80923,
+     "0.9": 0.901391,
+     "0.95": 0.946369
+    },
+    "crps": 0.332954,
+    "crps_const": 0.323191,
+    "nll": 0.93052,
+    "nll_const": 0.870286,
+    "z_rms": 0.848225,
+    "sd_error_rank_corr": 0.0511314,
+    "reliability": [
+     {
+      "sd": 0.529098,
+      "rmse": 0.551681
+     },
+     {
+      "sd": 0.591569,
+      "rmse": 0.579012
+     },
+     {
+      "sd": 0.655625,
+      "rmse": 0.533989
+     },
+     {
+      "sd": 0.784576,
+      "rmse": 0.567169
+     },
+     {
+      "sd": 1.10876,
+      "rmse": 0.649932
+     }
+    ],
+    "epistemic_share": 0.0121798
+   },
+   {
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "coverage": {
+     "0.5": 0.604393,
+     "0.8": 0.873429,
+     "0.9": 0.941524,
+     "0.95": 0.975175
+    },
+    "coverage_const": {
+     "0.5": 0.511197,
+     "0.8": 0.801283,
+     "0.9": 0.89996,
+     "0.95": 0.949644
+    },
+    "crps": 0.340452,
+    "crps_const": 0.331138,
+    "nll": 0.950216,
+    "nll_const": 0.889012,
+    "z_rms": 0.841329,
+    "sd_error_rank_corr": 0.0529113,
+    "reliability": [
+     {
+      "sd": 0.525083,
+      "rmse": 0.575803
+     },
+     {
+      "sd": 0.60326,
+      "rmse": 0.565584
+     },
+     {
+      "sd": 0.687414,
+      "rmse": 0.522886
+     },
+     {
+      "sd": 0.816597,
+      "rmse": 0.568092
+     },
+     {
+      "sd": 1.1411,
+      "rmse": 0.696385
+     }
+    ],
+    "epistemic_share": 0.0162713
+   },
+   {
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "coverage": {
+     "0.5": 0.603065,
+     "0.8": 0.872429,
+     "0.9": 0.941817,
+     "0.95": 0.974486
+    },
+    "coverage_const": {
+     "0.5": 0.511335,
+     "0.8": 0.800869,
+     "0.9": 0.90046,
+     "0.95": 0.949868
+    },
+    "crps": 0.341537,
+    "crps_const": 0.332142,
+    "nll": 0.953397,
+    "nll_const": 0.891987,
+    "z_rms": 0.843617,
+    "sd_error_rank_corr": 0.0504254,
+    "reliability": [
+     {
+      "sd": 0.524349,
+      "rmse": 0.576111
+     },
+     {
+      "sd": 0.604049,
+      "rmse": 0.56866
+     },
+     {
+      "sd": 0.689072,
+      "rmse": 0.530551
+     },
+     {
+      "sd": 0.816728,
+      "rmse": 0.563151
+     },
+     {
+      "sd": 1.14643,
+      "rmse": 0.699257
+     }
+    ],
+    "epistemic_share": 0.0173691
+   },
+   {
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "coverage": {
+     "0.5": 0.60241,
+     "0.8": 0.872929,
+     "0.9": 0.941714,
+     "0.95": 0.974382
+    },
+    "coverage_const": {
+     "0.5": 0.510111,
+     "0.8": 0.801283,
+     "0.9": 0.900822,
+     "0.95": 0.949937
+    },
+    "crps": 0.342312,
+    "crps_const": 0.332771,
+    "nll": 0.956324,
+    "nll_const": 0.89369,
+    "z_rms": 0.846102,
+    "sd_error_rank_corr": 0.0481665,
+    "reliability": [
+     {
+      "sd": 0.523682,
+      "rmse": 0.579877
+     },
+     {
+      "sd": 0.604543,
+      "rmse": 0.570399
+     },
+     {
+      "sd": 0.690383,
+      "rmse": 0.529512
+     },
+     {
+      "sd": 0.817937,
+      "rmse": 0.562569
+     },
+     {
+      "sd": 1.14804,
+      "rmse": 0.700234
+     }
+    ],
+    "epistemic_share": 0.0176988
+   }
+  ],
+  "paired": [
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": -0.0374309,
+     "lo": -0.041919,
+     "hi": -0.0325283,
+     "se": 0.00240545,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.00341654,
+     "lo": -0.00448741,
+     "hi": -0.00242721,
+     "se": 0.000535899,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": -0.00754359,
+     "lo": -0.00973364,
+     "hi": -0.00549558,
+     "se": 0.0010882,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": -0.0324927,
+     "lo": -0.038336,
+     "hi": -0.0267286,
+     "se": 0.00302132,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.00396877,
+     "lo": -0.00555829,
+     "hi": -0.00231815,
+     "se": 0.000833138,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": -0.00656007,
+     "lo": -0.00883786,
+     "hi": -0.00429758,
+     "se": 0.00118072,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": -0.0131287,
+     "lo": -0.0171991,
+     "hi": -0.00947006,
+     "se": 0.00197117,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.00171425,
+     "lo": -0.00440411,
+     "hi": 0.000947082,
+     "se": 0.00141225,
+     "p": 0.224775,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": -0.00258836,
+     "lo": -0.00481712,
+     "hi": -0.000382704,
+     "se": 0.00115025,
+     "p": 0.021978,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": -0.00265845,
+     "lo": -0.00583013,
+     "hi": 0.000505416,
+     "se": 0.00166562,
+     "p": 0.105894,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.0027982,
+     "lo": -0.00577932,
+     "hi": 0.000779862,
+     "se": 0.00166516,
+     "p": 0.0979021,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": -0.00687664,
+     "lo": -0.0102241,
+     "hi": -0.00338335,
+     "se": 0.00173241,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": -0.011027,
+     "lo": -0.0213281,
+     "hi": -0.0012144,
+     "se": 0.00511669,
+     "p": 0.030969,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.0154284,
+     "lo": -0.0251741,
+     "hi": -0.00556082,
+     "se": 0.00501374,
+     "p": 0.004995,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": -0.016635,
+     "lo": -0.0267115,
+     "hi": -0.00693082,
+     "se": 0.00510826,
+     "p": 0.002997,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": -0.0166173,
+     "lo": -0.0332397,
+     "hi": -0.00106249,
+     "se": 0.00852283,
+     "p": 0.044955,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.0210839,
+     "lo": -0.0375725,
+     "hi": -0.0048066,
+     "se": 0.00855546,
+     "p": 0.012987,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "latency-conditioned net",
+    "b": "boosted trees, refit per latency",
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": -0.0219273,
+     "lo": -0.0386037,
+     "hi": -0.00565637,
+     "se": 0.00864272,
+     "p": 0.010989,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "se": 0.0,
+     "p": 1.0,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": 0.0417565,
+     "lo": 0.0375962,
+     "hi": 0.0461468,
+     "se": 0.00217936,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 0.5,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": 0.0632927,
+     "lo": 0.0588657,
+     "hi": 0.0680206,
+     "se": 0.00248083,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "se": 0.0,
+     "p": 1.0,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": 0.0244968,
+     "lo": 0.0203299,
+     "hi": 0.0289007,
+     "se": 0.00226798,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 1.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": 0.0452248,
+     "lo": 0.040861,
+     "hi": 0.0495211,
+     "se": 0.00233484,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "se": 0.0,
+     "p": 1.0,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.000205346,
+     "lo": -0.00349201,
+     "hi": 0.00293272,
+     "se": 0.00165166,
+     "p": 0.896104,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 5.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": 0.00835333,
+     "lo": 0.0047243,
+     "hi": 0.011962,
+     "se": 0.0018128,
+     "p": 0.000999001,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "se": 0.0,
+     "p": 1.0,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": -0.0008431,
+     "lo": -0.00363234,
+     "hi": 0.00187606,
+     "se": 0.00138399,
+     "p": 0.53047,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 10.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": 0.003377,
+     "lo": 0.00018046,
+     "hi": 0.00687867,
+     "se": 0.00176689,
+     "p": 0.0529471,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "se": 0.0,
+     "p": 1.0,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": 0.00219912,
+     "lo": 0.000107042,
+     "hi": 0.00464967,
+     "se": 0.00115221,
+     "p": 0.0579421,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 30.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": 0.00260504,
+     "lo": 0.000422056,
+     "hi": 0.00537924,
+     "se": 0.00127503,
+     "p": 0.043956,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.0,
+    "mse_gain": {
+     "estimate": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "se": 0.0,
+     "p": 1.0,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 0.1,
+    "mse_gain": {
+     "estimate": 0.00180114,
+     "lo": 5.9951e-06,
+     "hi": 0.004117,
+     "se": 0.00104723,
+     "p": 0.0799201,
+     "blocks": 47
+    }
+   },
+   {
+    "a": "boosted trees, refit per latency",
+    "b": "boosted trees, trained at zero latency",
+    "horizon_s": 60.0,
+    "latency_s": 1.0,
+    "mse_gain": {
+     "estimate": 0.00178004,
+     "lo": 1.52453e-05,
+     "hi": 0.00419248,
+     "se": 0.00105397,
+     "p": 0.0859141,
+     "blocks": 47
+    }
+   }
+  ]
+ }
+}

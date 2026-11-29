@@ -80,7 +80,25 @@ def build(events: dict[str, Events]) -> Panel:
     )
 
 
+class Locked(RuntimeError):
+    pass
+
+
+_unlocked: set[str] = set()
+
+
+def unlock(day: str) -> None:
+    """Called by the final evaluation, and by nothing else."""
+    _unlocked.add(day)
+
+
+def _check_lock(day: str) -> None:
+    if day == "test" and day not in _unlocked:
+        raise Locked("the test day is only read by `make final`")
+
+
 def load_events(day: str, root: Path = Path("data")) -> dict[str, Events]:
+    _check_lock(day)
     d = root / "events" / day
     manifest = afmd.check_manifest(d)
     return {s: afmd.read_parquet(d / f"{s}.parquet") for s in sorted(manifest["rows"])}
@@ -97,6 +115,7 @@ def _key(day: str, root: Path) -> str:
 
 
 def load(day: str = "dev", root: Path = Path("data")) -> Panel:
+    _check_lock(day)
     path = root / "cache" / f"panel-{day}-{_key(day, root)}.npz"
     if not path.exists():
         p = build(load_events(day, root))

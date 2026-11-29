@@ -19,7 +19,7 @@ KINDS = {
     "controls": "controls:controls",
     "holdout": "controls:holdout",
     "market_making": "mm:market_making",
-    "portfolio": "portfolio:portfolio",
+    "portfolio": "portfolio:portfolio_experiment",
 }
 
 
