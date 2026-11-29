@@ -134,16 +134,18 @@ def controls(run: Run) -> None:
         for k, v in rand.items()
     }
 
-    # Positive control: one feature that is the future plus noise at a tenth of the strength.
-    leak = p.x.copy()
-    lab = p.y[:, h1, 0] / sc0.y_scale[p.sym][:, h1]
-    leak[:, 0] = 0.1 * np.clip(lab, -CLIP, CLIP) + rng.standard_normal(len(p))
+    # Positive control: one feature replaced by noise plus a fraction of the future.
+    lab = np.clip(p.y[:, h1, 0] / sc0.y_scale[p.sym][:, h1], -CLIP, CLIP)
     a, y, ts = _oof_ic(p, fs, tabular.Ridge)
-    b, _, _ = _oof_ic(p, fs, tabular.Ridge, x=leak)
-    gain = bs.diebold_mariano(
-        ts, (y[:, h1] - b[:, h1]) ** 2, (y[:, h1] - a[:, h1]) ** 2, BLOCK_NS, n_draws=1000
-    )
-    out["planted_leak_detected"] = {"mse_gain": gain.row()}
+    out["planted_leak"] = []
+    for strength in (0.1, 0.2, 0.5):
+        leak = p.x.copy()
+        leak[:, 0] = strength * lab + rng.standard_normal(len(p))
+        b, _, _ = _oof_ic(p, fs, tabular.Ridge, x=leak)
+        gain = bs.diebold_mariano(
+            ts, (y[:, h1] - b[:, h1]) ** 2, (y[:, h1] - a[:, h1]) ** 2, BLOCK_NS, n_draws=1000
+        )
+        out["planted_leak"].append({"strength": strength, "mse_gain": gain.row()})
 
     out["synthetic_market"] = [
         synthetic_market(s, seed) for s in (0.0, 0.5, 1.0) for seed in c["seeds"]

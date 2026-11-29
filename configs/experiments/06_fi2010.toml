@@ -1,6 +1,8 @@
 kind = "fi2010"
 horizons = [10, 50]
 window = 100
+# every fourth training window: about four minutes of GPU per epoch otherwise
+train_stride = 4
 epochs = 6
 patience = 2
 batch = 64

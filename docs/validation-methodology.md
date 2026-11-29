@@ -46,7 +46,8 @@ Each check is itself tested on a deliberately broken input.
   informative with a random sign. That is why models fit to time-shifted labels show "significant"
   ICs of both signs, and why the right reading of that control is that the mean is near zero and the
   largest value is far below the real model's.
-* **Planted leak**: one feature carrying a tenth of the future must be noticed.
+* **Planted leak**: one feature replaced by noise plus a fraction of the future, at three strengths.
+  Shows how large an effect has to be before this setup sees it.
 * **Synthetic market**: the full pipeline on generated ITCH with a latent drift of known strength.
 
 ## Multiplicity

@@ -235,7 +235,7 @@ def fi2010_experiment(run: Run) -> None:
     # ten rows) plus the window so that no window straddles the cut.
     train = fi_rows(tr.segment, length)
     valid = train[train >= n_tr + length]
-    train = train[train < n_tr - 10]
+    train = train[train < n_tr - 10][:: c["train_stride"]]
     test = fi_rows(te.segment, length)
     out = []
     for k in c["horizons"]:
@@ -264,7 +264,7 @@ def fi2010_experiment(run: Run) -> None:
 
         xa, xb = snap(tr.book, flow_tr, train), snap(te.book, flow_te, test)
         m, s = xa.mean(0), xa.std(0) + 1e-9
-        lr = LogisticRegression(C=0.1, max_iter=200).fit(((xa - m) / s)[::2], yt[::2])
+        lr = LogisticRegression(C=0.1, max_iter=200).fit((xa - m) / s, yt)
         out.append(
             {"horizon": k, "model": "logistic on snapshot + flow"}
             | _fi_scores(lr.predict_proba((xb - m) / s), ys.astype(int))
@@ -292,6 +292,8 @@ def fi2010_experiment(run: Run) -> None:
             )
             print(out[-1], flush=True)
             nets.release()
+        run.log(scores=out)
+        run.save()  # each horizon takes a while
     run.log(
         train=len(train), valid=len(valid), test=len(test), scores=out,
         note="one seed, few epochs; not the paper's training budget",

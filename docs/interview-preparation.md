@@ -3,7 +3,7 @@
 Short answers; the derivations are in `mathematical-foundations.md`, the numbers in `results/`.
 
 **What did you find, in one sentence?** Order book state predicts sub-second mid moves on BX strongly and
-significantly, most of that is gone by 100 ms, and what remains is worth about a third of the spread
+significantly, most of that is gone by 100 ms, and what remains is worth under a third of the spread
 needed to collect it.
 
 **Why should I believe the IC?** Purged walk-forward, intervals over 60 s blocks with all symbols
