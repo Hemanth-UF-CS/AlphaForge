@@ -1,0 +1,59 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        python: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq zlib1g-dev
+      - name: setup
+        run: |
+          python -m venv .venv
+          if [ "$RUNNER_OS" = Linux ]; then
+            .venv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          fi
+          make setup
+      - run: make lint
+      - run: make test
+      - run: make demo
+
+  sanitizers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq zlib1g-dev
+      - run: |
+          cmake -S cpp -B build/asan -DAF_BUILD_PYTHON=OFF -DAF_BUILD_TESTS=ON -DAF_BUILD_BENCH=ON \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo -DAF_SANITIZE=address,undefined \
+            -DCMAKE_CXX_FLAGS="-Werror -fno-sanitize-recover=all"
+          cmake --build build/asan -j 2
+          ctest --test-dir build/asan --output-on-failure
+
+  titan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -yq zlib1g-dev g++-14
+      - run: |
+          python -m venv .venv
+          .venv/bin/pip install -q numpy pyarrow pybind11 pytest hypothesis
+          CXX=g++-14 scripts/dev_install.sh --native
+          CXX=g++-14 make titan
+          .venv/bin/python -m pytest tests/test_titan.py -v
