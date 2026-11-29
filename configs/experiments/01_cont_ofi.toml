@@ -1,0 +1,4 @@
+kind = "cont_ofi"
+bar_seconds = 10
+skip_seconds = 300
+hac_lags = 6

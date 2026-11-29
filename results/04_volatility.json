@@ -1,0 +1,206 @@
+{
+ "name": "04_volatility",
+ "config": {
+  "kind": "volatility"
+ },
+ "config_sha256": "7c418b2c7d0cbb2a9398a7119310926e4b5e5f6864ef1db9392401a91df5b172",
+ "data_sha256": {
+  "itch/20190730": "e67ce834ab119399aa0798cee0c7d1592c9585b4e15f6c980b408cc15e9c25dc",
+  "events/dev/AAPL.parquet": "59ba758f793178990bcbe0c92aa1409daa2e158814a51f72c27b879ba07e8c72",
+  "events/dev/GDX.parquet": "4484ba9360c25000f644faddf6e00239917f86da44d7f4667bb1fe1e683d02f0",
+  "events/dev/IWM.parquet": "a61ebdabf5ceba9b66ec10f6cb293291c5e635c1d776383911a083a77ef807eb",
+  "events/dev/MSFT.parquet": "abe9bd17e22b4c9a36d3074fd48280bdea8469ce3b421a77b4bab629448ada6d",
+  "events/dev/QQQ.parquet": "a19199a2a87f6af69a26c76f72d3a13fdf5a1d2f429ca55cf3681825d501d89b",
+  "events/dev/SPY.parquet": "d3e28aab37b3acd1492e562eababa34834ea92112edb996861a7d07f87cb889e",
+  "events/dev/TNA.parquet": "6384d901378e046507d313fbf6380d136db5a90e8e8aa170bf60cdfc60a6ebba",
+  "events/dev/TQQQ.parquet": "7507a3ac3208bb627b9a73052fec42e89f70c97d8cd267b8e8748a3e2c85a3b7",
+  "events/dev/TVIX.parquet": "f8043cdb0d2603323f3264f0a3a9fd4436fa60d50b1990df36dec8a3f4d940eb",
+  "events/dev/UVXY.parquet": "253c55ee03a64edb010d9f5dad08e521bc3a0f1d89189e0fea0ae0d594618402",
+  "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
+  "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
+ },
+ "source_sha256": "b2140a69962fd3a74efdf66e54da56a6be3c9ab4929e1a754f18676009f0cc3c",
+ "git_commit": "9a494c0aafc7284fbbcfbc6e1c296da930aca255",
+ "git_dirty": true,
+ "seconds": 3.1,
+ "platform": "Darwin-arm64 python 3.12.5",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0",
+  "cvxpy": "1.9.4"
+ },
+ "metrics": {
+  "symbols": [
+   {
+    "symbol": "AAPL",
+    "garch_alpha": 0.0174153,
+    "garch_beta": 0.978592,
+    "ljung_box_p_r2": 0.0391413,
+    "qlike constant": 4.02745,
+    "qlike ewma 5 min": 3.58459,
+    "qlike ewma 1 min": 3.66426,
+    "qlike garch": 3.58114,
+    "kalman_noise_share": 0.11365,
+    "kalman_ic_5s": 0.0641876,
+    "signature_ratio": 1.15645
+   },
+   {
+    "symbol": "GDX",
+    "garch_alpha": 0.0359665,
+    "garch_beta": 0.897422,
+    "ljung_box_p_r2": 0.0719786,
+    "qlike constant": 0.85718,
+    "qlike ewma 5 min": 0.66464,
+    "qlike ewma 1 min": 0.69325,
+    "qlike garch": 0.74361,
+    "kalman_noise_share": 0.105995,
+    "kalman_ic_5s": 0.182561,
+    "signature_ratio": 1.39548
+   },
+   {
+    "symbol": "IWM",
+    "garch_alpha": 0.0570265,
+    "garch_beta": 0.921576,
+    "ljung_box_p_r2": 0.000141896,
+    "qlike constant": 3.14649,
+    "qlike ewma 5 min": 2.84542,
+    "qlike ewma 1 min": 2.91276,
+    "qlike garch": 2.86747,
+    "kalman_noise_share": 0.00293878,
+    "kalman_ic_5s": -0.0292195,
+    "signature_ratio": 0.812743
+   },
+   {
+    "symbol": "MSFT",
+    "garch_alpha": 0.0445431,
+    "garch_beta": 0.885861,
+    "ljung_box_p_r2": 0.688854,
+    "qlike constant": 3.75014,
+    "qlike ewma 5 min": 3.45077,
+    "qlike ewma 1 min": 3.50936,
+    "qlike garch": 3.60128,
+    "kalman_noise_share": 0.260211,
+    "kalman_ic_5s": 0.264836,
+    "signature_ratio": 2.13975
+   },
+   {
+    "symbol": "QQQ",
+    "garch_alpha": 0.143437,
+    "garch_beta": 0.808957,
+    "ljung_box_p_r2": 3.61844e-06,
+    "qlike constant": 3.27449,
+    "qlike ewma 5 min": 2.9646,
+    "qlike ewma 1 min": 3.03175,
+    "qlike garch": 3.01419,
+    "kalman_noise_share": 0.488507,
+    "kalman_ic_5s": 0.139746,
+    "signature_ratio": 2.84855
+   },
+   {
+    "symbol": "SPY",
+    "garch_alpha": 0.0949526,
+    "garch_beta": 0.859946,
+    "ljung_box_p_r2": 1.36006e-11,
+    "qlike constant": 3.30233,
+    "qlike ewma 5 min": 3.17557,
+    "qlike ewma 1 min": 3.26918,
+    "qlike garch": 3.20148,
+    "kalman_noise_share": 0.0917491,
+    "kalman_ic_5s": -0.0455342,
+    "signature_ratio": 0.9114
+   },
+   {
+    "symbol": "TNA",
+    "garch_alpha": 0.011251,
+    "garch_beta": 0.985994,
+    "ljung_box_p_r2": 0.472953,
+    "qlike constant": 3.63781,
+    "qlike ewma 5 min": 3.34718,
+    "qlike ewma 1 min": 3.39035,
+    "qlike garch": 3.37824,
+    "kalman_noise_share": 0.280462,
+    "kalman_ic_5s": 0.183096,
+    "signature_ratio": 1.94597
+   },
+   {
+    "symbol": "TQQQ",
+    "garch_alpha": 0.077518,
+    "garch_beta": 0.887238,
+    "ljung_box_p_r2": 7.72151e-10,
+    "qlike constant": 3.23349,
+    "qlike ewma 5 min": 2.91265,
+    "qlike ewma 1 min": 2.96346,
+    "qlike garch": 2.94133,
+    "kalman_noise_share": 0.232523,
+    "kalman_ic_5s": 0.0330706,
+    "signature_ratio": 1.4846
+   },
+   {
+    "symbol": "TVIX",
+    "garch_alpha": 0.0495713,
+    "garch_beta": 0.906943,
+    "ljung_box_p_r2": 0.0246508,
+    "qlike constant": 1.98049,
+    "qlike ewma 5 min": 1.87379,
+    "qlike ewma 1 min": 1.87461,
+    "qlike garch": 1.84678,
+    "kalman_noise_share": 0.221551,
+    "kalman_ic_5s": 0.248968,
+    "signature_ratio": 1.80368
+   },
+   {
+    "symbol": "UVXY",
+    "garch_alpha": 0.0752147,
+    "garch_beta": 0.864358,
+    "ljung_box_p_r2": 0.228392,
+    "qlike constant": 2.52331,
+    "qlike ewma 5 min": 2.2632,
+    "qlike ewma 1 min": 2.32191,
+    "qlike garch": 2.31418,
+    "kalman_noise_share": 0.188907,
+    "kalman_ic_5s": 0.11092,
+    "signature_ratio": 1.34703
+   },
+   {
+    "symbol": "XLU",
+    "garch_alpha": 0.00956638,
+    "garch_beta": 0.987417,
+    "ljung_box_p_r2": 0.305068,
+    "qlike constant": 1.24558,
+    "qlike ewma 5 min": 0.894053,
+    "qlike ewma 1 min": 0.918376,
+    "qlike garch": 0.881923,
+    "kalman_noise_share": 0.101819,
+    "kalman_ic_5s": 0.191357,
+    "signature_ratio": 1.13128
+   },
+   {
+    "symbol": "XLV",
+    "garch_alpha": 0.0766833,
+    "garch_beta": 0.900579,
+    "ljung_box_p_r2": 2.6461e-32,
+    "qlike constant": 2.19739,
+    "qlike ewma 5 min": 1.65713,
+    "qlike ewma 1 min": 1.70634,
+    "qlike garch": 1.68692,
+    "kalman_noise_share": 0.0347848,
+    "kalman_ic_5s": 0.114282,
+    "signature_ratio": 0.721218
+   }
+  ],
+  "best_counts": {
+   "qlike constant": 0,
+   "qlike ewma 5 min": 9,
+   "qlike ewma 1 min": 0,
+   "qlike garch": 3
+  },
+  "mean_qlike": {
+   "qlike constant": 2.76468,
+   "qlike ewma 5 min": 2.46946,
+   "qlike ewma 1 min": 2.5213,
+   "qlike garch": 2.50488
+  }
+ }
+}

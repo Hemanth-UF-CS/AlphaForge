@@ -1,0 +1,201 @@
+{
+ "name": "02_queue_imbalance",
+ "config": {
+  "kind": "queue_imbalance",
+  "seed": 1,
+  "skip_seconds": 60
+ },
+ "config_sha256": "2d54ad1fa914ebf3f64bc83c41954bb080da38502072be695ad72283deb20e81",
+ "data_sha256": {
+  "itch/20190730": "e67ce834ab119399aa0798cee0c7d1592c9585b4e15f6c980b408cc15e9c25dc",
+  "events/dev/AAPL.parquet": "59ba758f793178990bcbe0c92aa1409daa2e158814a51f72c27b879ba07e8c72",
+  "events/dev/GDX.parquet": "4484ba9360c25000f644faddf6e00239917f86da44d7f4667bb1fe1e683d02f0",
+  "events/dev/IWM.parquet": "a61ebdabf5ceba9b66ec10f6cb293291c5e635c1d776383911a083a77ef807eb",
+  "events/dev/MSFT.parquet": "abe9bd17e22b4c9a36d3074fd48280bdea8469ce3b421a77b4bab629448ada6d",
+  "events/dev/QQQ.parquet": "a19199a2a87f6af69a26c76f72d3a13fdf5a1d2f429ca55cf3681825d501d89b",
+  "events/dev/SPY.parquet": "d3e28aab37b3acd1492e562eababa34834ea92112edb996861a7d07f87cb889e",
+  "events/dev/TNA.parquet": "6384d901378e046507d313fbf6380d136db5a90e8e8aa170bf60cdfc60a6ebba",
+  "events/dev/TQQQ.parquet": "7507a3ac3208bb627b9a73052fec42e89f70c97d8cd267b8e8748a3e2c85a3b7",
+  "events/dev/TVIX.parquet": "f8043cdb0d2603323f3264f0a3a9fd4436fa60d50b1990df36dec8a3f4d940eb",
+  "events/dev/UVXY.parquet": "253c55ee03a64edb010d9f5dad08e521bc3a0f1d89189e0fea0ae0d594618402",
+  "events/dev/XLU.parquet": "b624275b79b458fbdaa76dfcbb2c4a50191446d9e140b28744bdfcf5dd74cc48",
+  "events/dev/XLV.parquet": "180f90b465f4d4b985803aace901f3c15c3cac7e8e18a80e8227f78100b8c70b"
+ },
+ "source_sha256": "b2140a69962fd3a74efdf66e54da56a6be3c9ab4929e1a754f18676009f0cc3c",
+ "git_commit": "9a494c0aafc7284fbbcfbc6e1c296da930aca255",
+ "git_dirty": true,
+ "seconds": 0.9,
+ "platform": "Darwin-arm64 python 3.12.5",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.15.0",
+  "cvxpy": "1.9.4"
+ },
+ "metrics": {
+  "symbols": [
+   {
+    "symbol": "AAPL",
+    "train": 5097,
+    "test": 5099,
+    "beta": -0.527528,
+    "auc": 0.493734,
+    "msr": 0.251071,
+    "median_spread": 6.0
+   },
+   {
+    "symbol": "GDX",
+    "train": 2453,
+    "test": 2454,
+    "beta": 1.48739,
+    "auc": 0.775907,
+    "msr": 0.196212,
+    "median_spread": 2.0
+   },
+   {
+    "symbol": "IWM",
+    "train": 12885,
+    "test": 12886,
+    "beta": 1.17172,
+    "auc": 0.705822,
+    "msr": 0.221109,
+    "median_spread": 4.0
+   },
+   {
+    "symbol": "MSFT",
+    "train": 6501,
+    "test": 6502,
+    "beta": -0.0313427,
+    "auc": 0.577766,
+    "msr": 0.250322,
+    "median_spread": 5.0
+   },
+   {
+    "symbol": "QQQ",
+    "train": 12085,
+    "test": 12087,
+    "beta": 1.96724,
+    "auc": 0.722324,
+    "msr": 0.214842,
+    "median_spread": 8.0
+   },
+   {
+    "symbol": "SPY",
+    "train": 7985,
+    "test": 7986,
+    "beta": -0.704119,
+    "auc": 0.468023,
+    "msr": 0.250893,
+    "median_spread": 4.0
+   },
+   {
+    "symbol": "TNA",
+    "train": 4039,
+    "test": 4040,
+    "beta": 1.49605,
+    "auc": 0.689124,
+    "msr": 0.222751,
+    "median_spread": 4.0
+   },
+   {
+    "symbol": "TQQQ",
+    "train": 6020,
+    "test": 6022,
+    "beta": -1.20269,
+    "auc": 0.337584,
+    "msr": 0.232675,
+    "median_spread": 6.0
+   },
+   {
+    "symbol": "TVIX",
+    "train": 4697,
+    "test": 4699,
+    "beta": 1.0439,
+    "auc": 0.602581,
+    "msr": 0.243161,
+    "median_spread": 3.0
+   },
+   {
+    "symbol": "UVXY",
+    "train": 6663,
+    "test": 6664,
+    "beta": 1.0008,
+    "auc": 0.631819,
+    "msr": 0.237093,
+    "median_spread": 3.0
+   },
+   {
+    "symbol": "XLU",
+    "train": 2250,
+    "test": 2251,
+    "beta": 1.96553,
+    "auc": 0.804602,
+    "msr": 0.180045,
+    "median_spread": 4.0
+   },
+   {
+    "symbol": "XLV",
+    "train": 5249,
+    "test": 5251,
+    "beta": 1.57999,
+    "auc": 0.79856,
+    "msr": 0.191796,
+    "median_spread": 6.0
+   }
+  ],
+  "mean_auc": 0.633987,
+  "mean_msr": 0.224331,
+  "msr_gain_vs_coin": {
+   "estimate": 0.0225203,
+   "lo": 0.0201006,
+   "hi": 0.024851,
+   "se": 0.00120443,
+   "p": 0.00049975,
+   "blocks": 62
+  },
+  "calibration": [
+   {
+    "p": 0.169447,
+    "y": 0.145299,
+    "n": 1638
+   },
+   {
+    "p": 0.25307,
+    "y": 0.243162,
+    "n": 4643
+   },
+   {
+    "p": 0.353789,
+    "y": 0.330411,
+    "n": 9467
+   },
+   {
+    "p": 0.467569,
+    "y": 0.455398,
+    "n": 15033
+   },
+   {
+    "p": 0.529121,
+    "y": 0.528373,
+    "n": 29341
+   },
+   {
+    "p": 0.648999,
+    "y": 0.637087,
+    "n": 7922
+   },
+   {
+    "p": 0.747965,
+    "y": 0.785539,
+    "n": 5283
+   },
+   {
+    "p": 0.836647,
+    "y": 0.82632,
+    "n": 2614
+   }
+  ],
+  "auc_spread_rank_corr": -0.020979
+ }
+}

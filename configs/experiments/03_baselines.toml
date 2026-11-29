@@ -1,0 +1,4 @@
+kind = "baselines"
+seed = 0
+folds = 4
+first_test = 0.42
