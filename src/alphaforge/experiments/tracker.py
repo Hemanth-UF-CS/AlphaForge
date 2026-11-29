@@ -68,13 +68,16 @@ class Run:
         out = {
             "name": self.name,
             "config": self.config,
-            "config_sha256": hashlib.sha256(self.path.read_bytes()).hexdigest() if self.path else None,
+            "config_sha256": hashlib.sha256(self.path.read_bytes()).hexdigest()
+            if self.path
+            else None,
             "data_sha256": self.data,
             "source_sha256": src.hexdigest(),
             "git_commit": _git("rev-parse", "HEAD"),
             "git_dirty": bool(_git("status", "--porcelain", "--", "src", "cpp", "configs")),
             "seconds": round(time.time() - self.started, 1),
-            "platform": f"{platform.system()}-{platform.machine()} python {platform.python_version()}",
+            "platform": f"{platform.system()}-{platform.machine()}",
+            "python": platform.python_version(),
             "packages": {
                 k: metadata.version(k) for k in ("numpy", "scipy", "scikit-learn", "torch", "cvxpy")
             },

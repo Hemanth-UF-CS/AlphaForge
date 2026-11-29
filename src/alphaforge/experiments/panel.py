@@ -70,7 +70,13 @@ def build(events: dict[str, Events]) -> Panel:
         parts.append((x, y, ts, np.full(len(rows), k, np.int16), rows))
     x, y, ts, sym, row = (np.concatenate(c) for c in zip(*parts))
     return Panel(
-        list(events), _core.feature_names(), x.astype(np.float32), y.astype(np.float32), ts, sym, row
+        list(events),
+        _core.feature_names(),
+        x.astype(np.float32),
+        y.astype(np.float32),
+        ts,
+        sym,
+        row,
     )
 
 
@@ -134,9 +140,9 @@ class Scaler:
 
     def x(self, p: Panel, rows: np.ndarray) -> np.ndarray:
         s = p.sym[rows]
-        return (
-            (np.clip(p.x[rows], self.lo[s], self.hi[s]) - self.mean[s]) / self.std[s]
-        ).astype(np.float32)
+        return ((np.clip(p.x[rows], self.lo[s], self.hi[s]) - self.mean[s]) / self.std[s]).astype(
+            np.float32
+        )
 
     def y(self, p: Panel, rows: np.ndarray, latency: int = 0) -> np.ndarray:
         return (p.y[rows, :, latency] / self.y_scale[p.sym[rows]]).astype(np.float32)

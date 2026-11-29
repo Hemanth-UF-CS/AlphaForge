@@ -61,7 +61,13 @@ def walk_forward(p: Panel, models: dict, fs: list[splits.Fold], latency: int = 0
         yt, yv = (np.clip(sc.y(p, r, latency), -CLIP, CLIP) for r in (f.train, f.valid))
         preds = {n: make().fit(xt, yt, xv, yv).predict(xs) for n, make in models.items()}
         parts.append(
-            (f.test, np.full(len(f.test), k), sc.y(p, f.test, latency), sc.y_scale[p.sym[f.test]], preds)
+            (
+                f.test,
+                np.full(len(f.test), k),
+                sc.y(p, f.test, latency),
+                sc.y_scale[p.sym[f.test]],
+                preds,
+            )
         )
     rows, fold, y, scale = (np.concatenate([q[i] for q in parts]) for i in range(4))
     pred = {n: np.concatenate([q[4][n] for q in parts]) for n in models}
@@ -69,8 +75,8 @@ def walk_forward(p: Panel, models: dict, fs: list[splits.Fold], latency: int = 0
 
 
 def score(p: Panel, o: OOF, reference: str | None = None, draws: int = 2000) -> list[dict]:
-    """IC and R^2 of every model at every horizon. Labels are clipped at 5 standard deviations, as in
-    training, so that a handful of book gaps does not decide the table."""
+    """IC and R^2 of every model at every horizon. Labels are clipped at 5 standard deviations, as
+    in training, so that a handful of book gaps does not decide the table."""
     out = []
     ts = p.ts[o.rows]
     y = np.clip(o.y, -CLIP, CLIP)
@@ -145,7 +151,9 @@ def univariate(run: Run, p: Panel, fs) -> None:
     for j, name in enumerate(p.names):
         for h in (1, 3):
             i = bs.ic(ts, x[:, j], y[:, h], BLOCK_NS, n_draws=1000)
-            out.append({"feature": name, "horizon_s": p.horizons[h] / 1e9, "ic": i.estimate, "p": i.p})
+            out.append(
+                {"feature": name, "horizon_s": p.horizons[h] / 1e9, "ic": i.estimate, "p": i.p}
+            )
             ps.append(i.p)
     q = multiple.benjamini_hochberg(np.array(ps))
     for r, v in zip(out, q):
@@ -187,7 +195,9 @@ def volatility(run: Run) -> None:
         dev = (m - fine)[half:-5]
         fwd = fine[half + 5 :] - fine[half:-5]
         row["kalman_noise_share"] = kf.r / (kf.r + kf.q)
-        row["kalman_ic_5s"] = float(np.corrcoef(dev, np.clip(fwd, *np.quantile(fwd, [0.005, 0.995])))[0, 1])
+        row["kalman_ic_5s"] = float(
+            np.corrcoef(dev, np.clip(fwd, *np.quantile(fwd, [0.005, 0.995])))[0, 1]
+        )
         row["signature_ratio"] = float(
             (np.diff(fine[:half]) ** 2).sum() / (np.diff(fine[:half:30]) ** 2).sum()
         )

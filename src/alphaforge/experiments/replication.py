@@ -92,7 +92,7 @@ def next_move(ev: Events, rows: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Direction of the first mid change after each row and when it happens, 0 if none."""
     b, a = ev["bid_px"][:, 0], ev["ask_px"][:, 0]
     usable = np.flatnonzero((b > 0) & (a > b) & (a - b <= sampling.MAX_SPREAD))
-    m = (b[usable].astype(np.int64) + a[usable])
+    m = b[usable].astype(np.int64) + a[usable]
     change = np.flatnonzero(np.diff(m) != 0) + 1  # positions in `usable` where the mid is new
     pos = np.searchsorted(usable, rows)  # rows are usable themselves
     k = np.searchsorted(change, pos, side="right")
