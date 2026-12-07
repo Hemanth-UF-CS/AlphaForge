@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import dataclass
 from itertools import pairwise
+from math import ceil
 
 import numpy as np
 
@@ -44,12 +45,15 @@ class PurgedWalkForward:
 
     def split(self, start: np.ndarray, end: np.ndarray) -> Iterator[Fold]:
         t0, t1 = int(start.min()), int(start.max()) + 1
-        edges = np.linspace(t0 + self.first_test * (t1 - t0), t1, self.n_folds + 1).astype(np.int64)
+        # Absolute Unix timestamps exceed float64's nanosecond precision. Compute
+        # offsets before adding the integer timestamp, and keep the exclusive end exact.
+        first = t0 + int(self.first_test * (t1 - t0))
+        edges = (first + i * (t1 - first) // self.n_folds for i in range(self.n_folds + 1))
         for lo, hi in pairwise(edges):
-            yield self._fold(start, end, t0, int(lo), int(hi))
+            yield self._fold(start, end, t0, lo, hi)
 
     def _fold(self, start, end, t0, lo, hi) -> Fold:
-        vlo = int(lo - self.valid_frac * (lo - t0))
+        vlo = lo - ceil(self.valid_frac * (lo - t0))
         test = (start >= lo) & (start < hi)
         ahead = start < lo  # walk forward: never train on anything after the test block starts
         usable = ahead & purge(
@@ -63,7 +67,7 @@ class PurgedWalkForward:
 def holdout(start: np.ndarray, end: np.ndarray, valid_frac: float, embargo_ns: int):
     """Train and validation rows of a development period, for a model tested elsewhere."""
     t0, t1 = int(start.min()), int(start.max()) + 1
-    vlo = int(t1 - valid_frac * (t1 - t0))
+    vlo = t1 - ceil(valid_frac * (t1 - t0))
     return (
         np.flatnonzero((start < vlo) & (end + embargo_ns < vlo)),
         np.flatnonzero(start >= vlo),

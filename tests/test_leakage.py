@@ -130,3 +130,26 @@ def test_suspicious_flags_a_leaked_label():
     y = rng.standard_normal(500)
     x = np.column_stack([rng.standard_normal(500), y + 0.5 * rng.standard_normal(500)])
     assert leakage.suspicious(x, y, ["ok", "leak"]) == ["leak"]
+
+
+def test_split_bounds_keep_epoch_nanoseconds():
+    start = np.arange(101, dtype=np.int64)
+    end = start + 2
+    epoch = 1_750_000_000_000_000_000
+    wf = splits.PurgedWalkForward(n_folds=3, first_test=0.42, valid_frac=0.15, embargo_ns=3)
+    relative = list(wf.split(start, end))
+    absolute = list(wf.split(start + epoch, end + epoch))
+
+    assert absolute[-1].bounds[1] == epoch + 101
+    assert absolute[-1].test[-1] == 100
+    for expected, actual in zip(relative, absolute, strict=True):
+        assert actual.bounds == tuple(epoch + bound for bound in expected.bounds)
+        np.testing.assert_array_equal(actual.train, expected.train)
+        np.testing.assert_array_equal(actual.valid, expected.valid)
+        np.testing.assert_array_equal(actual.test, expected.test)
+        splits.check_fold(start + epoch, end + epoch, actual, wf.embargo_ns)
+
+    expected_holdout = splits.holdout(start, end, 0.15, 3)
+    actual_holdout = splits.holdout(start + epoch, end + epoch, 0.15, 3)
+    for actual, expected in zip(actual_holdout, expected_holdout, strict=True):
+        np.testing.assert_array_equal(actual, expected)

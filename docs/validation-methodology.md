@@ -63,3 +63,6 @@ Choices made by hand along the way are not in any correction. The important ones
 
 Coverage of central intervals, CRPS and NLL against a constant-variance forecast with the same means,
 and rank correlation between predicted deviation and absolute error.
+
+Split boundaries use integer nanosecond timestamps. Moving identical observations from relative
+time to Unix epoch time preserves membership, including rows at the end of the last test fold.
